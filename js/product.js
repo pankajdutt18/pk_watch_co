@@ -138,7 +138,7 @@
 
     const imageList = (product.images && product.images.length > 0) 
       ? product.images 
-      : [product.image];
+      : (product.image ? [product.image] : [FALLBACK_IMAGE]);
 
     // Main Image
     if (mainImg) {
@@ -245,7 +245,10 @@
     // Find category title
     let categoryName = product.category;
     if (window.PKProducts) {
-      const catObj = window.PKProducts.getCategories().find(c => c.query === product.category);
+      const normalizedQuery = (typeof window.PKProducts.normalizeCategory === 'function')
+        ? window.PKProducts.normalizeCategory(product.category)
+        : String(product.category).toLowerCase();
+      const catObj = window.PKProducts.getCategories().find(c => c.query === normalizedQuery || c.title.toLowerCase() === String(product.category).toLowerCase());
       if (catObj) categoryName = catObj.title;
     }
 

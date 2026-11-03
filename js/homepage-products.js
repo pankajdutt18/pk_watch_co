@@ -10,12 +10,23 @@
 
   // If central products.js already loaded, ensure PKHomepageData is synchronized
   if (global.PKProducts && global.PKProducts.getAll) {
-    const all = global.PKProducts.getAll();
     global.PKHomepageData = {
       categories: global.PKProducts.getCategories(),
-      brands: global.PKProducts.getBrands().filter(b => ['Fossil', 'Armani Exchange', 'Michael Kors', 'Emporio Armani', 'Diesel', 'Guess', 'Boss', 'Calvin Klein'].includes(b.name)),
-      featuredProducts: all.filter(p => ['pk-feat-01', 'pk-feat-02', 'pk-feat-03', 'pk-feat-04'].includes(p.id)),
-      newArrivals: all.filter(p => ['pk-new-01', 'pk-new-02', 'pk-new-03', 'pk-new-04'].includes(p.id))
+      get brands() {
+        return global.PKProducts.getBrands().filter(b => ['Fossil', 'Armani Exchange', 'Michael Kors', 'Emporio Armani', 'Diesel', 'Guess', 'Boss', 'Calvin Klein'].includes(b.name));
+      },
+      get featuredProducts() {
+        const all = global.PKProducts.getAll();
+        const customFeatured = all.filter(p => String(p.id).startsWith('pk-custom-') && p.featured);
+        const defaultFeatured = all.filter(p => ['pk-feat-01', 'pk-feat-02', 'pk-feat-03', 'pk-feat-04'].includes(p.id));
+        return [...customFeatured, ...defaultFeatured];
+      },
+      get newArrivals() {
+        const all = global.PKProducts.getAll();
+        const customNew = all.filter(p => String(p.id).startsWith('pk-custom-') && p.isNewArrival !== false);
+        const defaultNew = all.filter(p => ['pk-new-01', 'pk-new-02', 'pk-new-03', 'pk-new-04'].includes(p.id));
+        return [...customNew, ...defaultNew];
+      }
     };
   }
 

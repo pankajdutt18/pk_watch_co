@@ -152,11 +152,12 @@
             <i class="${heartIconClass}" aria-hidden="true"></i>
           </button>
           <img 
-            src="${product.image}" 
+            src="${product.image || 'assets/images/products/watch-1.jpeg'}" 
             alt="${product.brand} - ${product.name}" 
             loading="lazy"
             width="400" 
             height="400"
+            onerror="this.onerror=null; this.src='assets/images/products/watch-1.jpeg';"
           >
         </div>
         <div class="product-details">

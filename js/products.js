@@ -581,16 +581,49 @@
     }
   ];
 
+  /**
+   * Category normalization helper.
+   * Maps varied label inputs (e.g. "Men's Watches", "mens", "Men") to canonical slug.
+   */
+  function normalizeCategorySlug(cat) {
+    if (!cat) return 'mens';
+    const c = String(cat).trim().toLowerCase();
+    if (c.includes('women')) return 'womens';
+    if (c.includes('men') && !c.includes('women')) return 'mens';
+    if (c.includes('smart')) return 'smartwatches';
+    if (c.includes('clock')) return 'clocks';
+    if (c === 'mens' || c === 'womens' || c === 'smartwatches' || c === 'clocks') return c;
+    return c;
+  }
+
   // Expose API Globally
   global.PKProducts = {
-    products: products,
+    get products() {
+      return this.getAll();
+    },
     categories: categories,
     brands: brands,
     formatINR: formatINR,
+    normalizeCategory: normalizeCategorySlug,
     getCustomProducts: function () {
       if (typeof window !== 'undefined' && window.PKStorage && window.PKStorage.isAvailable()) {
         const custom = window.PKStorage.get('pk_custom_products', []);
-        return Array.isArray(custom) ? custom : [];
+        if (Array.isArray(custom)) {
+          return custom.map(p => {
+            const cat = normalizeCategorySlug(p.category);
+            const img = p.image || 'assets/images/products/watch-1.jpeg';
+            return {
+              ...p,
+              category: cat,
+              image: img,
+              images: (Array.isArray(p.images) && p.images.length > 0) ? p.images : [img],
+              gallery: (Array.isArray(p.gallery) && p.gallery.length > 0) ? p.gallery : [img],
+              inStock: p.inStock !== false,
+              featured: Boolean(p.featured),
+              isNewArrival: p.isNewArrival !== false
+            };
+          });
+        }
       }
       return [];
     },
@@ -606,10 +639,40 @@
     },
     addProduct: function (newProd) {
       if (!newProd || !newProd.id) return false;
+      const cat = normalizeCategorySlug(newProd.category);
+      const img = newProd.image || 'assets/images/products/watch-1.jpeg';
+      const normalizedProd = {
+        ...newProd,
+        category: cat,
+        image: img,
+        images: (Array.isArray(newProd.images) && newProd.images.length > 0) ? newProd.images : [img],
+        gallery: (Array.isArray(newProd.gallery) && newProd.gallery.length > 0) ? newProd.gallery : [img],
+        inStock: newProd.inStock !== false,
+        featured: Boolean(newProd.featured),
+        isNewArrival: newProd.isNewArrival !== false
+      };
       const custom = this.getCustomProducts();
-      custom.unshift(newProd);
+      // Prepend so the newest product shows first
+      custom.unshift(normalizedProd);
       if (typeof window !== 'undefined' && window.PKStorage && window.PKStorage.isAvailable()) {
-        window.PKStorage.set('pk_custom_products', custom);
+        let saved = window.PKStorage.set('pk_custom_products', custom);
+        // If storage failed (e.g. quota limit reached due to large image), fall back to default image
+        if (!saved) {
+          console.warn('[PKProducts] Storage write failed, attempting fallback with default image');
+          const fallbackCustom = custom.map((item, idx) => {
+            if (idx === 0) {
+              return {
+                ...item,
+                image: 'assets/images/products/watch-1.jpeg',
+                images: ['assets/images/products/watch-1.jpeg'],
+                gallery: ['assets/images/products/watch-1.jpeg']
+              };
+            }
+            return item;
+          });
+          saved = window.PKStorage.set('pk_custom_products', fallbackCustom);
+        }
+        return saved;
       }
       return true;
     },
@@ -627,10 +690,12 @@
       const current = all.find(p => p.id === currentId);
       if (!current) return all.slice(0, limit);
 
+      const currentCat = normalizeCategorySlug(current.category);
+
       // Prefer products from same category or same brand, excluding current
-      const sameCategory = all.filter(p => p.id !== currentId && p.category === current.category);
-      const sameBrand = all.filter(p => p.id !== currentId && p.brand === current.brand && p.category !== current.category);
-      const others = all.filter(p => p.id !== currentId && p.category !== current.category && p.brand !== current.brand);
+      const sameCategory = all.filter(p => p.id !== currentId && normalizeCategorySlug(p.category) === currentCat);
+      const sameBrand = all.filter(p => p.id !== currentId && p.brand === current.brand && normalizeCategorySlug(p.category) !== currentCat);
+      const others = all.filter(p => p.id !== currentId && normalizeCategorySlug(p.category) !== currentCat && p.brand !== current.brand);
 
       const combined = [...sameCategory, ...sameBrand, ...others];
       return combined.slice(0, limit);
@@ -639,16 +704,47 @@
       return [...categories];
     },
     getBrands: function () {
-      return [...brands];
+      const brandMap = new Map();
+      brands.forEach(b => brandMap.set(b.name.toLowerCase(), { ...b }));
+      try {
+        const custom = this.getCustomProducts();
+        custom.forEach(p => {
+          if (p.brand) {
+            const key = p.brand.trim().toLowerCase();
+            if (!brandMap.has(key)) {
+              brandMap.set(key, {
+                name: p.brand.trim(),
+                query: p.brand.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+                origin: 'Showroom Portfolio'
+              });
+            }
+          }
+        });
+      } catch (e) {
+        // Safe fallback
+      }
+      return Array.from(brandMap.values());
     }
   };
 
   // Synchronize with PKHomepageData for seamless backward compatibility
   global.PKHomepageData = {
     categories: categories,
-    brands: brands.filter(b => ['Fossil', 'Armani Exchange', 'Michael Kors', 'Emporio Armani', 'Diesel', 'Guess', 'Boss', 'Calvin Klein'].includes(b.name)),
-    featuredProducts: products.filter(p => p.featured && ['pk-feat-01', 'pk-feat-02', 'pk-feat-03', 'pk-feat-04'].includes(p.id)),
-    newArrivals: products.filter(p => p.isNewArrival && ['pk-new-01', 'pk-new-02', 'pk-new-03', 'pk-new-04'].includes(p.id))
+    get brands() {
+      return global.PKProducts.getBrands().filter(b => ['Fossil', 'Armani Exchange', 'Michael Kors', 'Emporio Armani', 'Diesel', 'Guess', 'Boss', 'Calvin Klein'].includes(b.name));
+    },
+    get featuredProducts() {
+      const all = global.PKProducts.getAll();
+      const customFeatured = all.filter(p => String(p.id).startsWith('pk-custom-') && p.featured);
+      const defaultFeatured = all.filter(p => ['pk-feat-01', 'pk-feat-02', 'pk-feat-03', 'pk-feat-04'].includes(p.id));
+      return [...customFeatured, ...defaultFeatured];
+    },
+    get newArrivals() {
+      const all = global.PKProducts.getAll();
+      const customNew = all.filter(p => String(p.id).startsWith('pk-custom-') && p.isNewArrival !== false);
+      const defaultNew = all.filter(p => ['pk-new-01', 'pk-new-02', 'pk-new-03', 'pk-new-04'].includes(p.id));
+      return [...customNew, ...defaultNew];
+    }
   };
 
   if (typeof window !== 'undefined') {

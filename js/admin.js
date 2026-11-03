@@ -15,7 +15,7 @@
   const ADMIN_PASS = '123456';
   const AUTH_STORAGE_KEY = 'pk_admin_auth';
   const ORDERS_STORAGE_KEY = 'pk_demo_orders';
-  const DEFAULT_WATCH_IMAGE = 'assets/images/products/watch 1.jpeg';
+  const DEFAULT_WATCH_IMAGE = 'assets/images/products/watch-1.jpeg';
 
   let currentTab = 'orders';
   let ordersFilterStage = 'all';
@@ -422,6 +422,13 @@
 
     tableBody.innerHTML = allProducts.map((p, idx) => {
       const isCustom = customIds.has(p.id);
+      const catMap = {
+        'mens': "Men's Watches",
+        'womens': "Women's Watches",
+        'smartwatches': "Smartwatches",
+        'clocks': "Clocks"
+      };
+      const catDisplay = catMap[p.category] || p.category || "Men's Watches";
       return `
         <tr>
           <td>
@@ -432,7 +439,7 @@
             <span style="font-weight: 600; color: var(--color-dark);">${escapeHTML(p.name)}</span>
             ${isCustom ? '<br><span class="custom-badge"><i class="fa-solid fa-sparkles"></i> Custom Upload</span>' : ''}
           </td>
-          <td>${escapeHTML(p.category || "Men's Watches")}</td>
+          <td>${escapeHTML(catDisplay)}</td>
           <td>${escapeHTML(p.movement || 'Calibre')} &bull; ${escapeHTML(p.caseDiameter || '42mm')}</td>
           <td><strong style="color: var(--color-dark);">${formatINR(p.price || 0)}</strong></td>
           <td>
@@ -487,7 +494,10 @@
     if (brand === 'Other' && customBrandInput) {
       brand = (customBrandInput.value || '').trim() || 'Luxury Timepiece';
     }
-    const category = catInput?.value || "Men's Watches";
+    const rawCategory = catInput?.value || "mens";
+    const category = (window.PKProducts && typeof window.PKProducts.normalizeCategory === 'function')
+      ? window.PKProducts.normalizeCategory(rawCategory)
+      : rawCategory;
     const gender = genderInput?.value || 'Men';
     const price = parseInt(priceInput?.value, 10) || 0;
     const movement = (movementInput?.value || '').trim() || 'Precision Calibre';
@@ -515,6 +525,7 @@
       price: price,
       originalPrice: Math.round(price * 1.15),
       image: imageFinal,
+      images: [imageFinal],
       gallery: [imageFinal],
       description: description,
       movement: movement,
@@ -525,13 +536,18 @@
       inStock: true,
       featured: isFeatured,
       isNewArrival: isNew,
+      badge: isNew ? 'New Arrival' : (isFeatured ? 'Featured' : null),
       rating: 4.8,
       reviewsCount: 1,
       sku: 'PK-' + brand.substring(0, 3).toUpperCase() + '-' + Math.floor(100 + Math.random() * 900)
     };
 
     if (window.PKProducts && typeof window.PKProducts.addProduct === 'function') {
-      window.PKProducts.addProduct(newProduct);
+      const saved = window.PKProducts.addProduct(newProduct);
+      if (!saved) {
+        alert('Could not save product to local storage (quota limit reached). Please try using a smaller image or clearing old test orders.');
+        return;
+      }
 
       // Reset form
       document.getElementById('upload-product-form').reset();
@@ -549,7 +565,7 @@
       renderInventoryTable();
 
       if (window.PKComponents && window.PKComponents.showToast) {
-        window.PKComponents.showToast(`Timepiece "${name}" published to website!`, 'success');
+        window.PKComponents.showToast(`Timepiece "${name}" published to user panel!`, 'success');
       }
 
       // Smooth scroll to table
@@ -569,16 +585,58 @@
 
     const reader = new FileReader();
     reader.onload = function (evt) {
-      uploadedImageDataURL = evt.target.result;
-      const previewImg = document.getElementById('image-upload-preview');
-      const placeholder = document.getElementById('image-upload-placeholder');
-      if (previewImg) {
-        previewImg.src = uploadedImageDataURL;
-        previewImg.style.display = 'block';
-      }
-      if (placeholder) {
-        placeholder.style.display = 'none';
-      }
+      const img = new Image();
+      img.onload = function () {
+        // Compress and downscale image to max 800x800 for optimal quality and small storage footprint (~35-50KB)
+        const maxDim = 800;
+        let w = img.width;
+        let h = img.height;
+
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        uploadedImageDataURL = canvas.toDataURL('image/jpeg', 0.82);
+
+        const previewImg = document.getElementById('image-upload-preview');
+        const placeholder = document.getElementById('image-upload-placeholder');
+        if (previewImg) {
+          previewImg.src = uploadedImageDataURL;
+          previewImg.style.display = 'block';
+        }
+        if (placeholder) {
+          placeholder.style.display = 'none';
+        }
+      };
+
+      img.onerror = function () {
+        uploadedImageDataURL = evt.target.result;
+        const previewImg = document.getElementById('image-upload-preview');
+        const placeholder = document.getElementById('image-upload-placeholder');
+        if (previewImg) {
+          previewImg.src = uploadedImageDataURL;
+          previewImg.style.display = 'block';
+        }
+        if (placeholder) {
+          placeholder.style.display = 'none';
+        }
+      };
+
+      img.src = evt.target.result;
     };
     reader.readAsDataURL(file);
   }

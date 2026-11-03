@@ -235,7 +235,12 @@
 
     // 2. Category Filter
     if (filterState.category && filterState.category !== 'all') {
-      result = result.filter(p => p.category === filterState.category);
+      result = result.filter(p => {
+        const pCat = (window.PKProducts && typeof window.PKProducts.normalizeCategory === 'function')
+          ? window.PKProducts.normalizeCategory(p.category)
+          : (p.category || '').toLowerCase();
+        return pCat === filterState.category || p.category === filterState.category;
+      });
     }
 
     // 3. Brand Filter (OR logic within selected brands)
@@ -307,11 +312,12 @@
             <i class="${heartIcon}" aria-hidden="true"></i>
           </button>
           <img 
-            src="${p.image}" 
+            src="${p.image || 'assets/images/products/watch-1.jpeg'}" 
             alt="${p.brand} - ${p.name}" 
             loading="lazy" 
             width="400" 
             height="400"
+            onerror="this.onerror=null; this.src='assets/images/products/watch-1.jpeg';"
           >
         </div>
         <div class="product-details">
@@ -835,9 +841,43 @@
   }
 
   /**
+   * Dynamically updates category filter counts in sidebar and mobile drawer.
+   */
+  function updateCategoryCounts() {
+    if (!window.PKProducts) return;
+    const all = window.PKProducts.getAll();
+    const counts = {
+      all: all.length,
+      mens: 0,
+      womens: 0,
+      smartwatches: 0,
+      clocks: 0
+    };
+    all.forEach(p => {
+      const cat = (typeof window.PKProducts.normalizeCategory === 'function')
+        ? window.PKProducts.normalizeCategory(p.category)
+        : p.category;
+      if (counts[cat] !== undefined) {
+        counts[cat]++;
+      }
+    });
+
+    document.querySelectorAll('input[name="category-filter"]').forEach(radio => {
+      const val = radio.value;
+      const countEl = radio.closest('.filter-checkbox-label')?.querySelector('.filter-count');
+      if (countEl && counts[val] !== undefined) {
+        countEl.textContent = `(${counts[val]})`;
+      }
+    });
+  }
+
+  /**
    * Boot the shop catalogue on DOM ready.
    */
   document.addEventListener('DOMContentLoaded', function () {
+    // 0. Update category counts dynamically
+    updateCategoryCounts();
+
     // 1. Populate dynamic brand filters in desktop sidebar and mobile drawer
     populateDynamicBrandFilters('sidebar-brands-list');
     populateDynamicBrandFilters('mobile-drawer-brands-list');
