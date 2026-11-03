@@ -587,22 +587,50 @@
     categories: categories,
     brands: brands,
     formatINR: formatINR,
+    getCustomProducts: function () {
+      if (typeof window !== 'undefined' && window.PKStorage && window.PKStorage.isAvailable()) {
+        const custom = window.PKStorage.get('pk_custom_products', []);
+        return Array.isArray(custom) ? custom : [];
+      }
+      return [];
+    },
     getAll: function () {
-      return [...products];
+      const custom = this.getCustomProducts();
+      return [...custom, ...products];
     },
     getById: function (id) {
       if (!id) return null;
       const normalizedId = String(id).trim().toLowerCase();
-      return products.find(p => p.id.toLowerCase() === normalizedId) || null;
+      const all = this.getAll();
+      return all.find(p => p.id.toLowerCase() === normalizedId) || null;
+    },
+    addProduct: function (newProd) {
+      if (!newProd || !newProd.id) return false;
+      const custom = this.getCustomProducts();
+      custom.unshift(newProd);
+      if (typeof window !== 'undefined' && window.PKStorage && window.PKStorage.isAvailable()) {
+        window.PKStorage.set('pk_custom_products', custom);
+      }
+      return true;
+    },
+    deleteProduct: function (id) {
+      if (!id) return false;
+      let custom = this.getCustomProducts();
+      custom = custom.filter(p => p.id !== id);
+      if (typeof window !== 'undefined' && window.PKStorage && window.PKStorage.isAvailable()) {
+        window.PKStorage.set('pk_custom_products', custom);
+      }
+      return true;
     },
     getRelated: function (currentId, limit = 4) {
-      const current = products.find(p => p.id === currentId);
-      if (!current) return products.slice(0, limit);
+      const all = this.getAll();
+      const current = all.find(p => p.id === currentId);
+      if (!current) return all.slice(0, limit);
 
       // Prefer products from same category or same brand, excluding current
-      const sameCategory = products.filter(p => p.id !== currentId && p.category === current.category);
-      const sameBrand = products.filter(p => p.id !== currentId && p.brand === current.brand && p.category !== current.category);
-      const others = products.filter(p => p.id !== currentId && p.category !== current.category && p.brand !== current.brand);
+      const sameCategory = all.filter(p => p.id !== currentId && p.category === current.category);
+      const sameBrand = all.filter(p => p.id !== currentId && p.brand === current.brand && p.category !== current.category);
+      const others = all.filter(p => p.id !== currentId && p.category !== current.category && p.brand !== current.brand);
 
       const combined = [...sameCategory, ...sameBrand, ...others];
       return combined.slice(0, limit);

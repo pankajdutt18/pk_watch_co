@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal &amp; Management | P. K. WATCH CO.</title>
+  <meta name="description" content="Administrator management portal for P. K. WATCH CO. Ludhiana. Customer order tracking, confirmations, and new timepiece uploads.">
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. AUTHENTICATION & LOGIN SCREEN (Shown if not logged in)
+       ====================================================================== -->
+  <div id="admin-auth-screen" class="admin-auth-wrapper">
+    <div class="admin-login-card">
+      
+      <!-- Brand Header -->
+      <div class="login-brand-header">
+        <div class="login-brand-icon">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <h1 class="login-title">Admin Portal</h1>
+        <p class="login-subtitle">
+          P. K. WATCH CO. Showroom &bull; Fountain Chowk, Ludhiana
+        </p>
+      </div>
+
+      <!-- Error Alert Message -->
+      <div id="login-error-alert" class="login-error-alert" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="admin-login-form" novalidate>
+        
+        <!-- Email Input -->
+        <div class="login-form-group">
+          <label for="admin-email" class="login-label">Administrator Email</label>
+          <div class="login-input-wrap">
+            <i class="fa-solid fa-envelope field-icon" aria-hidden="true"></i>
+            <input 
+              type="email" 
+              id="admin-email" 
+              class="login-input" 
+              placeholder="name@domain.com" 
+              value="duttp322@gmail.com" 
+              required
+              autocomplete="username"
+            >
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="login-form-group">
+          <label for="admin-password" class="login-label">Secret Password</label>
+          <div class="login-input-wrap">
+            <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
+            <input 
+              type="password" 
+              id="admin-password" 
+              class="login-input" 
+              placeholder="Enter password" 
+              value="123456" 
+              required
+              autocomplete="current-password"
+            >
+            <button type="button" id="btn-toggle-login-pwd" class="btn-toggle-pwd" aria-label="Toggle password visibility">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="btn-login-submit" class="btn-login-submit">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In to Portal
+        </button>
+
+      </form>
+
+      <!-- Credentials Hint Box -->
+      <div class="login-credentials-hint">
+        <i class="fa-solid fa-key" style="color: var(--color-brand); margin-right: 4px;"></i>
+        Authorized Access: <code>duttp322@gmail.com</code> &bull; Password: <code>123456</code>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--space-4);">
+        <a href="index.html" style="font-size: var(--text-xs); color: var(--color-text-secondary); text-decoration: none;">
+          <i class="fa-solid fa-arrow-left"></i> Return to Public Storefront
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       2. ADMIN PANEL DASHBOARD (Shown when authenticated)
+       ====================================================================== -->
+  <div id="admin-dashboard-screen" class="admin-dashboard-wrapper" style="display: none;">
+
+    <!-- Top Admin Bar -->
+    <header class="admin-top-bar">
+      <div class="container">
+        <div class="admin-top-bar-inner">
+          
+          <a href="index.html" class="admin-brand-logo">
+            <div class="admin-shield-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <span class="admin-brand-text">P. K. WATCH CO.</span>
+              <span class="admin-brand-tag">Admin Panel</span>
+            </div>
+          </a>
+
+          <div class="admin-user-controls">
+            <span class="admin-user-pill">
+              <i class="fa-solid fa-user-check" style="color: #16A34A;"></i>
+              <span id="active-admin-email-display">duttp322@gmail.com</span>
+            </span>
+
+            <a href="index.html" class="btn btn-outline-dark btn-sm" style="font-size: var(--text-xs); padding: 6px 12px;" target="_blank">
+              <i class="fa-solid fa-store"></i> View Website
+            </a>
+
+            <button type="button" id="btn-admin-logout" class="btn-admin-logout">
+              <i class="fa-solid fa-power-off"></i> Sign Out
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs Bar -->
+    <nav class="admin-tabs-nav-bar" aria-label="Admin Navigation Tabs">
+      <div class="container">
+        <ul class="admin-tabs-list" role="tablist">
+          <li>
+            <button type="button" class="admin-tab-btn active" data-tab="orders" role="tab" aria-selected="true">
+              <i class="fa-solid fa-clipboard-list"></i> Customer Orders
+              <span id="orders-tab-count" class="admin-tab-badge">0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="admin-tab-btn" data-tab="products" role="tab" aria-selected="false">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload New Products
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+      <!-- ==================================================================
+           TAB A: CUSTOMER ORDERS MANAGEMENT
+           ================================================================== -->
+      <section id="section-tab-orders" class="admin-tab-section active" role="tabpanel">
+        
+        <!-- Stats Summary Counters -->
+        <div class="orders-stats-row">
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon total"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div>
+              <span class="admin-stat-title">Total Orders</span>
+              <span id="stat-total-orders" class="admin-stat-num">0</span>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon revenue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div>
+              <span class="admin-stat-title">Total Revenue</span>
+              <span id="stat-total-revenue" class="admin-stat-num">&#8377;0</span>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon pending"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <span class="admin-stat-title">Pending Orders</span>
+              <span id="stat-pending-orders" class="admin-stat-num">0</span>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon confirmed"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div>
+              <span class="admin-stat-title">Confirmed Orders</span>
+              <span id="stat-confirmed-orders" class="admin-stat-num">0</span>
+            </div>
+          </div>
+
+          <div class="admin-stat-card">
+            <div class="admin-stat-icon delivered"><i class="fa-solid fa-circle-check"></i></div>
+            <div>
+              <span class="admin-stat-title">Delivered Orders</span>
+              <span id="stat-delivered-orders" class="admin-stat-num">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="orders-filter-bar">
+          <input 
+            type="search" 
+            id="admin-orders-search" 
+            class="orders-search-input" 
+            placeholder="Search customer, phone, city, or order ref..."
+            aria-label="Search orders"
+          >
+
+          <div class="orders-stage-pills">
+            <button type="button" class="stage-pill-btn active" data-stage="all">All Orders</button>
+            <button type="button" class="stage-pill-btn" data-stage="placed">Placed (Pending)</button>
+            <button type="button" class="stage-pill-btn" data-stage="confirmed">Confirmed</button>
+            <button type="button" class="stage-pill-btn" data-stage="shipped">Shipped</button>
+            <button type="button" class="stage-pill-btn" data-stage="out-for-delivery">Out for Delivery</button>
+            <button type="button" class="stage-pill-btn" data-stage="delivered">Delivered</button>
+          </div>
+        </div>
+
+        <!-- Orders Cards Container -->
+        <div id="admin-orders-container" aria-live="polite">
+          <!-- Dynamically populated via js/admin.js -->
+        </div>
+
+        <!-- Empty Orders State -->
+        <div id="admin-orders-empty" class="orders-empty-card" style="display: none; background: #fff; padding: var(--space-8); text-align: center; border-radius: var(--radius-md); border: 1px dashed var(--color-border);">
+          <div style="width: 54px; height: 54px; border-radius: 50%; background: #F7F5F0; color: #737373; display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 12px;">
+            <i class="fa-solid fa-clipboard-question"></i>
+          </div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 6px;">No Customer Orders Found</h3>
+          <p style="color: var(--color-text-secondary); max-width: 440px; margin: 0 auto 16px; font-size: var(--text-sm);">
+            No customer orders match your current filter. When a customer completes checkout on the website, their full details and ordered timepieces appear here instantly.
+          </p>
+          <a href="shop.html" class="btn btn-primary btn-sm" target="_blank">
+            <i class="fa-solid fa-bag-shopping"></i> Test Place an Order in Store
+          </a>
+        </div>
+
+      </section>
+
+
+      <!-- ==================================================================
+           TAB B: UPLOAD NEW PRODUCTS
+           ================================================================== -->
+      <section id="section-tab-products" class="admin-tab-section" role="tabpanel">
+        
+        <!-- Upload Form Card -->
+        <div class="upload-product-card">
+          <div class="upload-card-header">
+            <span style="font-size: 0.6875rem; font-weight: bold; text-transform: uppercase; color: var(--color-brand); letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+              <i class="fa-solid fa-circle-plus"></i> Catalogue Management
+            </span>
+            <h2 class="upload-title">Upload New Timepiece</h2>
+            <p class="upload-subtitle">
+              Add a new luxury watch or clock to the P. K. WATCH CO. digital store. Uploaded products immediately become visible in the shop catalogue, search, filters, and product details.
+            </p>
+          </div>
+
+          <form id="upload-product-form" novalidate>
+            
+            <!-- Row 1: Title & Brand -->
+            <div class="form-grid-row">
+              <div class="form-field-group">
+                <label for="new-prod-title" class="form-label">
+                  Product Name / Title <span class="req">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="new-prod-title" 
+                  class="form-input" 
+                  placeholder="e.g. Grand Heritage Automatic Chronometer" 
+                  required
+                >
+              </div>
+
+              <div class="form-field-group">
+                <label for="new-prod-brand" class="form-label">
+                  Brand <span class="req">*</span>
+                </label>
+                <select id="new-prod-brand" class="form-select" required>
+                  <option value="Fossil">Fossil</option>
+                  <option value="Seiko">Seiko</option>
+                  <option value="Armani Exchange">Armani Exchange</option>
+                  <option value="Emporio Armani">Emporio Armani</option>
+                  <option value="Michael Kors">Michael Kors</option>
+                  <option value="Boss">BOSS</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Guess">Guess</option>
+                  <option value="Titan">Titan</option>
+                  <option value="Casio">Casio</option>
+                  <option value="Other">Other / Custom Brand...</option>
+                </select>
+              </div>
+
+              <div id="custom-brand-wrap" class="form-field-group" style="display: none;">
+                <label for="new-prod-custom-brand" class="form-label">Custom Brand Name</label>
+                <input 
+                  type="text" 
+                  id="new-prod-custom-brand" 
+                  class="form-input" 
+                  placeholder="Enter brand name"
+                >
+              </div>
+            </div>
+
+            <!-- Row 2: Category, Gender, Price -->
+            <div class="form-grid-row">
+              <div class="form-field-group">
+                <label for="new-prod-category" class="form-label">Category <span class="req">*</span></label>
+                <select id="new-prod-category" class="form-select" required>
+                  <option value="Men's Watches">Men's Watches</option>
+                  <option value="Women's Watches">Women's Watches</option>
+                  <option value="Smartwatches">Smartwatches</option>
+                  <option value="Clocks">Clocks</option>
+                </select>
+              </div>
+
+              <div class="form-field-group">
+                <label for="new-prod-gender" class="form-label">Target Gender</label>
+                <select id="new-prod-gender" class="form-select">
+                  <option value="Men">Men</option>
+                  <option value="Women">Women</option>
+                  <option value="Unisex">Unisex</option>
+                </select>
+              </div>
+
+              <div class="form-field-group">
+                <label for="new-prod-price" class="form-label">Price (INR &#8377;) <span class="req">*</span></label>
+                <input 
+                  type="number" 
+                  id="new-prod-price" 
+                  class="form-input" 
+                  placeholder="e.g. 24995" 
+                  min="500" 
+                  step="50" 
+                  required
+                >
+              </div>
+            </div>
+
+            <!-- Row 3: Movement, Case, Strap, Water Resistance -->
+            <div class="form-grid-row">
+              <div class="form-field-group">
+                <label for="new-prod-movement" class="form-label">Movement Calibre</label>
+                <input 
+                  type="text" 
+                  id="new-prod-movement" 
+                  class="form-input" 
+                  placeholder="e.g. Automatic 3-Hand, Quartz Chronograph" 
+                  value="Automatic Horology Calibre"
+                >
+              </div>
+
+              <div class="form-field-group">
+                <label for="new-prod-case" class="form-label">Case Diameter</label>
+                <input 
+                  type="text" 
+                  id="new-prod-case" 
+                  class="form-input" 
+                  placeholder="e.g. 42mm, 38mm" 
+                  value="42mm"
+                >
+              </div>
+
+              <div class="form-field-group">
+                <label for="new-prod-strap" class="form-label">Strap Material</label>
+                <input 
+                  type="text" 
+                  id="new-prod-strap" 
+                  class="form-input" 
+                  placeholder="e.g. Solid Stainless Steel, Italian Leather" 
+                  value="Stainless Steel Bracelet"
+                >
+              </div>
+
+              <div class="form-field-group">
+                <label for="new-prod-water" class="form-label">Water Resistance</label>
+                <input 
+                  type="text" 
+                  id="new-prod-water" 
+                  class="form-input" 
+                  placeholder="e.g. 50m / 5 ATM, 100m" 
+                  value="50m / 5 ATM"
+                >
+              </div>
+            </div>
+
+            <!-- Row 4: Description -->
+            <div class="form-field-group">
+              <label for="new-prod-desc" class="form-label">Product Description</label>
+              <textarea 
+                id="new-prod-desc" 
+                class="form-textarea" 
+                placeholder="Enter detailed description of the timepiece, dial aesthetics, and finish..."
+              ></textarea>
+            </div>
+
+            <!-- Row 5: Image Upload Box -->
+            <div class="form-field-group">
+              <label class="form-label">Product Image <span class="req">*</span></label>
+              
+              <div class="image-upload-preview-zone" onclick="document.getElementById('new-prod-image-file').click()">
+                <img 
+                  id="image-upload-preview" 
+                  src="assets/images/products/watch 1.jpeg" 
+                  alt="Product Preview" 
+                  class="upload-preview-img"
+                >
+                <div style="font-size: var(--text-sm); font-weight: 600; color: var(--color-dark); margin-bottom: 4px;">
+                  <i class="fa-solid fa-cloud-arrow-up" style="color: var(--color-brand); margin-right: 6px;"></i> Click to Upload Photo from Device
+                </div>
+                <div style="font-size: var(--text-xs); color: var(--color-text-secondary);">
+                  Supports JPG, PNG, WEBP (Instant preview and storage)
+                </div>
+              </div>
+
+              <input 
+                type="file" 
+                id="new-prod-image-file" 
+                accept="image/*" 
+                style="display: none;"
+              >
+            </div>
+
+            <!-- Row 6: Checkboxes -->
+            <div class="upload-checkboxes-row">
+              <label class="custom-checkbox-label">
+                <input type="checkbox" id="new-prod-featured" checked>
+                <span>Feature on Homepage Showcase</span>
+              </label>
+
+              <label class="custom-checkbox-label">
+                <input type="checkbox" id="new-prod-new" checked>
+                <span>Mark with &ldquo;New Arrival&rdquo; Badge</span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-upload-submit">
+              <i class="fa-solid fa-plus-circle"></i> Upload &amp; Publish Timepiece
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Inventory List Table Card -->
+        <div id="inventory-table-card" class="inventory-table-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h3 style="font-family: var(--font-heading); font-size: 1.25rem; margin-bottom: 2px;">Live Store Catalogue</h3>
+              <p style="font-size: var(--text-xs); color: var(--color-text-secondary); margin: 0;">
+                All timepieces currently published on P. K. WATCH CO. Custom uploaded timepieces can be managed or deleted below.
+              </p>
+            </div>
+            <a href="shop.html" target="_blank" class="btn btn-outline-dark btn-sm">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Shop
+            </a>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">Image</th>
+                  <th>Brand &amp; Name</th>
+                  <th>Category</th>
+                  <th>Specs</th>
+                  <th>Price</th>
+                  <th style="width: 130px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-tbody">
+                <!-- Dynamically populated via js/admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Core JavaScript Libraries -->
+  <script src="js/storage.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

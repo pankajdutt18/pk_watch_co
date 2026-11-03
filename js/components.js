@@ -158,6 +158,11 @@
                 <span class="badge-count cart-badge-count" aria-label="${cartCount} items in cart">${cartCount}</span>
               </a>
 
+              <!-- Admin Portal Button / Logo -->
+              <a href="admin.html" class="action-icon-link admin-header-link" aria-label="Admin Management Panel" title="Admin Portal">
+                <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+              </a>
+
               <!-- Mobile Menu Toggle Button -->
               <button 
                 type="button" 
@@ -241,6 +246,12 @@
               </a>
             </li>
             <li>
+              <a href="admin.html" class="mobile-nav-link" style="color: var(--color-brand); font-weight: var(--fw-semibold);">
+                <span><i class="fa-solid fa-user-shield"></i> Admin Panel</span>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </a>
+            </li>
+            <li>
               <a href="wishlist.html" class="mobile-nav-link ${isWishlist ? 'active' : ''}">
                 <span>Saved Wishlist (<span class="wishlist-badge-count">${wishlistCount}</span>)</span>
                 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
@@ -312,7 +323,7 @@
                 <li><a href="gallery.html" class="footer-nav-link">Showroom Gallery</a></li>
                 <li><a href="location.html" class="footer-nav-link">Store Location</a></li>
                 <li><a href="contact.html" class="footer-nav-link">Contact</a></li>
-                <li><a href="orders.html" class="footer-nav-link"><i class="fa-solid fa-clipboard-list" style="color: var(--color-brand); font-size: 0.75rem;"></i> Orders Desk</a></li>
+                <li><a href="admin.html" class="footer-nav-link"><i class="fa-solid fa-user-shield" style="color: var(--color-brand); font-size: 0.75rem;"></i> Admin Panel</a></li>
               </ul>
             </div>
 
