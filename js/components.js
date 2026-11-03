@@ -312,6 +312,7 @@
                 <li><a href="gallery.html" class="footer-nav-link">Showroom Gallery</a></li>
                 <li><a href="location.html" class="footer-nav-link">Store Location</a></li>
                 <li><a href="contact.html" class="footer-nav-link">Contact</a></li>
+                <li><a href="orders.html" class="footer-nav-link"><i class="fa-solid fa-clipboard-list" style="color: var(--color-brand); font-size: 0.75rem;"></i> Orders Desk</a></li>
               </ul>
             </div>
 

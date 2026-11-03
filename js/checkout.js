@@ -477,15 +477,25 @@
         status: 'Simulated Demo (Authorized / No Money Charged)',
         isDemo: true
       },
-      items: cartItems.map(item => ({
-        id: item.id,
-        name: item.name,
-        brand: item.brand,
-        price: item.price,
-        quantity: item.quantity,
-        subtotal: item.price * item.quantity,
-        image: item.image
-      })),
+      items: cartItems.map(item => {
+        const fullProd = (window.PKProducts && typeof window.PKProducts.getById === 'function')
+          ? window.PKProducts.getById(item.id)
+          : null;
+        return {
+          id: item.id,
+          name: item.name,
+          brand: item.brand || (fullProd ? fullProd.brand : 'Luxury Timepiece'),
+          category: (fullProd && fullProd.category) ? fullProd.category : 'Timepieces',
+          gender: (fullProd && fullProd.gender) ? fullProd.gender : 'Unisex',
+          movement: (fullProd && fullProd.movement) ? fullProd.movement : 'Precision Calibre',
+          caseDiameter: (fullProd && fullProd.caseDiameter) ? fullProd.caseDiameter : 'Standard',
+          strapMaterial: (fullProd && fullProd.strapMaterial) ? fullProd.strapMaterial : 'Fine Horology Strap',
+          price: item.price,
+          quantity: item.quantity,
+          subtotal: item.price * item.quantity,
+          image: item.image
+        };
+      }),
       pricing: {
         subtotal: subtotal,
         shipping: 0,

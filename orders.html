@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showroom Orders &amp; Records | P. K. WATCH CO. Ludhiana</title>
+  <meta name="description" content="Administrative order desk for P. K. WATCH CO. Ludhiana. Review customer details, timepiece specifications, quantities, and confirm orders.">
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Design System Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/orders.css">
+</head>
+<body>
+
+  <!-- Site Header Root -->
+  <div id="header-root"></div>
+
+  <!-- Main Content Container -->
+  <main class="orders-page-main">
+    <div class="container">
+
+      <!-- Breadcrumbs Navigation -->
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="margin-bottom: var(--space-4);">
+        <a href="index.html">Home</a>
+        <span class="separator" aria-hidden="true">/</span>
+        <a href="shop.html">Timepieces</a>
+        <span class="separator" aria-hidden="true">/</span>
+        <span class="current" aria-current="page">Showroom Orders Desk</span>
+      </nav>
+
+      <!-- 1. Admin Header & Stats Card -->
+      <header class="admin-header-card">
+        <div class="admin-header-top">
+          <div class="admin-title-wrap">
+            <span class="admin-eyebrow">
+              <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Administrative Showroom Desk
+            </span>
+            <h1 class="admin-main-title">Customer Orders &amp; Records</h1>
+            <p class="admin-subtitle">
+              Read customer order submissions, review timepiece choices and quantities, confirm orders, and manage delivery progress.
+            </p>
+          </div>
+
+          <div class="admin-header-actions">
+            <button type="button" id="btn-export-orders-json" class="btn btn-outline-dark btn-sm">
+              <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download orders.json
+            </button>
+            <button type="button" id="btn-print-register" class="btn btn-secondary btn-sm">
+              <i class="fa-solid fa-print" aria-hidden="true"></i> Print Register
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Counter Grid -->
+        <div class="orders-stats-grid">
+          <div class="stat-box">
+            <div class="stat-icon total"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <span class="stat-label">Total Orders</span>
+              <span class="stat-val" id="stat-total-orders">0</span>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon revenue"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <span class="stat-label">Total Order Value</span>
+              <span class="stat-val" id="stat-total-revenue">&#8377;0</span>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon pending"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <span class="stat-label">Pending Confirmation</span>
+              <span class="stat-val" id="stat-pending-orders">0</span>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon confirmed"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <span class="stat-label">Confirmed Orders</span>
+              <span class="stat-val" id="stat-confirmed-orders">0</span>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-icon delivered"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></div>
+            <div class="stat-content">
+              <span class="stat-label">Delivered Orders</span>
+              <span class="stat-val" id="stat-delivered-orders">0</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. Search & Filter Toolbar -->
+      <section class="orders-toolbar" aria-label="Order Filters">
+        <div class="toolbar-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input 
+            type="search" 
+            id="orders-search-input" 
+            class="toolbar-search-input" 
+            placeholder="Search by customer, phone, city, or order ref..."
+            aria-label="Search orders"
+          >
+        </div>
+
+        <div class="toolbar-filters-group" role="tablist" aria-label="Filter orders by stage">
+          <button type="button" class="filter-tab-btn active" data-filter="all">All Orders</button>
+          <button type="button" class="filter-tab-btn" data-filter="placed">Placed</button>
+          <button type="button" class="filter-tab-btn" data-filter="confirmed">Confirmed</button>
+          <button type="button" class="filter-tab-btn" data-filter="shipped">Shipped</button>
+          <button type="button" class="filter-tab-btn" data-filter="out-for-delivery">Out for Delivery</button>
+          <button type="button" class="filter-tab-btn" data-filter="delivered">Delivered</button>
+        </div>
+      </section>
+
+      <!-- 3. Orders List Cards Container -->
+      <section id="orders-cards-container" class="orders-list-container" aria-label="Customer Orders List" aria-live="polite">
+        <!-- Dynamically populated via js/orders.js -->
+      </section>
+
+      <!-- 4. Empty State (Visible when no orders match) -->
+      <div id="orders-empty-state" class="orders-empty-card" style="display: none;">
+        <div class="empty-icon">
+          <i class="fa-solid fa-clipboard-question" aria-hidden="true"></i>
+        </div>
+        <h3>No Customer Orders Found</h3>
+        <p>
+          There are currently no customer orders matching your criteria. Once a visitor completes checkout, their complete customer entries, address, and timepiece details will display here immediately.
+        </p>
+        <div style="display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap;">
+          <a href="shop.html" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Visit Shop
+          </a>
+          <a href="checkout.html" class="btn btn-outline-dark btn-sm">
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i> Go to Checkout
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Raw JSON View Modal -->
+  <div id="admin-json-modal" class="admin-json-modal" role="dialog" aria-modal="true" aria-labelledby="json-modal-title">
+    <div class="json-modal-dialog">
+      <div class="json-modal-header">
+        <h4 id="json-modal-title">Order Record (JSON)</h4>
+        <button type="button" id="btn-close-json-modal" class="btn-close-icon" aria-label="Close modal" style="background: none; border: none; color: #A1A1AA; font-size: 1.25rem; cursor: pointer;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="json-modal-body">
+        <pre id="json-modal-pre"></pre>
+      </div>
+      <div class="json-modal-footer">
+        <button type="button" id="btn-copy-modal-json" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-copy" aria-hidden="true"></i> Copy JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer Root -->
+  <div id="footer-root"></div>
+
+  <!-- Core JavaScript Architecture -->
+  <script src="js/storage.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/orders.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PKComponents) {
+        window.PKComponents.renderHeader('header-root');
+        window.PKComponents.renderFooter('footer-root');
+      }
+    });
+  </script>
+
+</body>
+</html>
