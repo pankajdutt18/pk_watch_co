@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" role="img" aria-label="Men's Watches Category">
+  <defs>
+    <radialGradient id="mensBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F2EFE9" />
+    </radialGradient>
+    <linearGradient id="mensSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8E4DC" />
+      <stop offset="40%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#BAB2A2" />
+      <stop offset="100%" stop-color="#7D7567" />
+    </linearGradient>
+    <radialGradient id="mensBlueDial" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1B3A57" />
+      <stop offset="65%" stop-color="#0E1E2F" />
+      <stop offset="100%" stop-color="#070F18" />
+    </radialGradient>
+    <filter id="mShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#1A1816" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" fill="url(#mensBg)" rx="8" />
+
+  <g filter="url(#mShadow)">
+    <!-- Steel Bracelet Links (Top) -->
+    <path d="M 210 40 L 215 150 L 285 150 L 290 40 Z" fill="url(#mensSteel)" />
+    <line x1="235" y1="40" x2="235" y2="150" stroke="#7D7567" stroke-width="1.5" />
+    <line x1="265" y1="40" x2="265" y2="150" stroke="#7D7567" stroke-width="1.5" />
+    <line x1="212" y1="80" x2="288" y2="80" stroke="#FFFFFF" stroke-width="2" opacity="0.6" />
+    <line x1="214" y1="115" x2="286" y2="115" stroke="#FFFFFF" stroke-width="2" opacity="0.6" />
+
+    <!-- Steel Bracelet Links (Bottom) -->
+    <path d="M 215 350 L 210 460 L 290 460 L 285 350 Z" fill="url(#mensSteel)" />
+    <line x1="235" y1="350" x2="235" y2="460" stroke="#7D7567" stroke-width="1.5" />
+    <line x1="265" y1="350" x2="265" y2="460" stroke="#7D7567" stroke-width="1.5" />
+    <line x1="214" y1="385" x2="286" y2="385" stroke="#FFFFFF" stroke-width="2" opacity="0.6" />
+    <line x1="212" y1="420" x2="288" y2="420" stroke="#FFFFFF" stroke-width="2" opacity="0.6" />
+
+    <!-- Lugs -->
+    <polygon points="205,140 220,130 226,170 206,178" fill="#C5BDB0" />
+    <polygon points="295,140 280,130 274,170 294,178" fill="#E8E4DC" />
+    <polygon points="205,360 220,370 226,330 206,322" fill="#C5BDB0" />
+    <polygon points="295,360 280,370 274,330 294,322" fill="#E8E4DC" />
+
+    <!-- Crown -->
+    <rect x="362" y="238" width="16" height="24" rx="3" fill="#A89F90" stroke="#60584B" stroke-width="1" />
+
+    <!-- Outer Case -->
+    <circle cx="250" cy="250" r="120" fill="url(#mensSteel)" stroke="#7D7567" stroke-width="2" />
+    <!-- Fluted Bezel Ring -->
+    <circle cx="250" cy="250" r="108" fill="#EFECE6" stroke="#9A9080" stroke-width="1.5" stroke-dasharray="3 3" />
+    <!-- Navy Sunburst Dial -->
+    <circle cx="250" cy="250" r="98" fill="url(#mensBlueDial)" stroke="#1F1D1A" stroke-width="2" />
+
+    <!-- Indices -->
+    <g fill="#FFFFFF" opacity="0.9">
+      <rect x="247" y="160" width="6" height="16" rx="1" fill="#D94B35" /> <!-- 12 o'clock red -->
+      <rect x="247" y="324" width="6" height="16" rx="1" />
+      <rect x="160" y="247" width="16" height="6" rx="1" />
+      <rect x="324" y="247" width="16" height="6" rx="1" />
+      <!-- Small markers -->
+      <circle cx="295" cy="176" r="3" />
+      <circle cx="324" cy="205" r="3" />
+      <circle cx="324" cy="295" r="3" />
+      <circle cx="295" cy="324" r="3" />
+      <circle cx="205" cy="324" r="3" />
+      <circle cx="176" cy="295" r="3" />
+      <circle cx="176" cy="205" r="3" />
+      <circle cx="205" cy="176" r="3" />
+    </g>
+
+    <!-- Subdial (6 o'clock) -->
+    <circle cx="250" cy="285" r="20" fill="#0A1521" stroke="#3D5A80" stroke-width="1" />
+    <line x1="250" y1="285" x2="258" y2="280" stroke="#D94B35" stroke-width="1.5" />
+
+    <!-- Date Window (3 o'clock) -->
+    <rect x="290" y="242" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#070F18" stroke-width="1" />
+    <text x="298" y="254" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#0E1E2F" text-anchor="middle">14</text>
+
+    <!-- Hands -->
+    <line x1="250" y1="250" x2="215" y2="195" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+    <line x1="250" y1="250" x2="295" y2="185" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="250" y1="270" x2="250" y2="170" stroke="#D94B35" stroke-width="1.5" />
+    <circle cx="250" cy="250" r="4" fill="#D94B35" />
+  </g>
+</svg>

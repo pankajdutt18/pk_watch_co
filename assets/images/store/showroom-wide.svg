@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="100%" height="100%" role="img" aria-label="P. K. Watch Co. Multi-Brand Showroom Ludhiana Visual Representation">
+  <defs>
+    <!-- Wall / Room Ambient Gradients -->
+    <linearGradient id="wallBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5" />
+      <stop offset="60%" stop-color="#F2EFE8" />
+      <stop offset="100%" stop-color="#E2DCD2" />
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DCD6CA" />
+      <stop offset="30%" stop-color="#EBE7DE" />
+      <stop offset="100%" stop-color="#FAF8F4" />
+    </linearGradient>
+    <linearGradient id="cabinetFinish" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#241E19" />
+      <stop offset="50%" stop-color="#38302A" />
+      <stop offset="100%" stop-color="#1E1915" />
+    </linearGradient>
+    <linearGradient id="glassCounter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#EAF2F8" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#D4E4ED" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="warmLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FFF9E6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="signageRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0462D" />
+      <stop offset="100%" stop-color="#C2361E" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#141210" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <!-- Background Architecture -->
+  <rect width="900" height="600" fill="#ECE8DF" />
+
+  <!-- Ceiling -->
+  <polygon points="0,0 900,0 780,100 120,100" fill="#FFFFFF" />
+  <!-- Ceiling Recessed Lights -->
+  <ellipse cx="260" cy="50" rx="14" ry="6" fill="#FFFBE6" stroke="#DCD6CC" stroke-width="1" />
+  <polygon points="246,54 274,54 360,240 160,240" fill="url(#warmLight)" opacity="0.6" />
+  <ellipse cx="450" cy="50" rx="16" ry="7" fill="#FFFBE6" stroke="#DCD6CC" stroke-width="1" />
+  <polygon points="434,55 466,55 580,240 320,240" fill="url(#warmLight)" opacity="0.6" />
+  <ellipse cx="640" cy="50" rx="14" ry="6" fill="#FFFBE6" stroke="#DCD6CC" stroke-width="1" />
+  <polygon points="626,54 654,54 740,240 540,240" fill="url(#warmLight)" opacity="0.6" />
+
+  <!-- Rear Showroom Wall -->
+  <polygon points="120,100 780,100 780,380 120,380" fill="url(#wallBack)" />
+
+  <!-- Prominent P. K. WATCH CO. Store Signage (Inspired by Physical Storefront) -->
+  <rect x="250" y="112" width="400" height="42" rx="4" fill="url(#signageRed)" filter="url(#softShadow)" />
+  <text x="450" y="138" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="3.5">P. K. WATCH CO.</text>
+  <text x="450" y="148" font-family="'Inter', sans-serif" font-size="7.5" font-weight="600" fill="#FFF0E6" text-anchor="middle" letter-spacing="2">MULTI-BRAND SHOWROOM &bull; LUDHIANA</text>
+
+  <!-- Left Side Wall (Perspective) -->
+  <polygon points="0,0 120,100 120,380 0,600" fill="#F4EFE6" stroke="#DCD6CA" stroke-width="1" />
+  <!-- Right Side Wall (Perspective) -->
+  <polygon points="900,0 780,100 780,380 900,600" fill="#EDE7DC" stroke="#DCD6CA" stroke-width="1" />
+
+  <!-- Left Wall Cabinets (Dark Brown / Black Finishes & Glass) -->
+  <polygon points="15,130 110,145 110,360 15,440" fill="url(#cabinetFinish)" />
+  <!-- Cabinet Glass Shelves (Left) -->
+  <polygon points="25,180 105,190 105,235 25,230" fill="url(#glassCounter)" stroke="#5E5349" stroke-width="1" />
+  <polygon points="25,250 105,255 105,300 25,300" fill="url(#glassCounter)" stroke="#5E5349" stroke-width="1" />
+  <!-- Brand Header Placard on Left Cabinet -->
+  <polygon points="20,140 105,150 105,170 20,162" fill="#D94B35" />
+  <text x="58" y="158" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">FOSSIL</text>
+
+  <!-- Right Wall Cabinets -->
+  <polygon points="885,130 790,145 790,360 885,440" fill="url(#cabinetFinish)" />
+  <!-- Cabinet Glass Shelves (Right) -->
+  <polygon points="875,180 795,190 795,235 875,230" fill="url(#glassCounter)" stroke="#5E5349" stroke-width="1" />
+  <polygon points="875,250 795,255 795,300 875,300" fill="url(#glassCounter)" stroke="#5E5349" stroke-width="1" />
+  <!-- Brand Header Placard on Right Cabinet -->
+  <polygon points="880,140 795,150 795,170 880,162" fill="#1A1816" stroke="#B69A65" stroke-width="0.8" />
+  <text x="840" y="158" font-family="'Inter', sans-serif" font-size="7.5" font-weight="700" fill="#B69A65" text-anchor="middle" letter-spacing="1.5">ARMANI</text>
+
+  <!-- Wall-Mounted Clocks on Rear Wall (Store Characteristic) -->
+  <g transform="translate(180, 195)">
+    <circle cx="0" cy="0" r="24" fill="#3D2B1F" stroke="#B69A65" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="19" fill="#FFFFFF" />
+    <line x1="0" y1="0" x2="-6" y2="-9" stroke="#1F1D1A" stroke-width="1.2" />
+    <line x1="0" y1="0" x2="8" y2="-4" stroke="#1F1D1A" stroke-width="1" />
+  </g>
+  <g transform="translate(720, 195)">
+    <circle cx="0" cy="0" r="24" fill="#1C1B1A" stroke="#C5B59A" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="19" fill="#F8F6F0" />
+    <line x1="0" y1="0" x2="-5" y2="-8" stroke="#1F1D1A" stroke-width="1.2" />
+    <line x1="0" y1="0" x2="8" y2="-5" stroke="#1F1D1A" stroke-width="1" />
+  </g>
+
+  <!-- Central Rear Display Cabinets (Seiko & Casio Showcase) -->
+  <rect x="280" y="175" width="160" height="150" fill="url(#cabinetFinish)" rx="3" stroke="#5E5349" stroke-width="1" />
+  <rect x="290" y="185" width="140" height="60" fill="url(#glassCounter)" stroke="#38302A" stroke-width="1" />
+  <rect x="290" y="255" width="140" height="60" fill="url(#glassCounter)" stroke="#38302A" stroke-width="1" />
+  <!-- Display Lighting glow in cabinet -->
+  <rect x="292" y="187" width="136" height="6" fill="#FFF8E7" opacity="0.8" />
+  <rect x="292" y="257" width="136" height="6" fill="#FFF8E7" opacity="0.8" />
+  
+  <rect x="460" y="175" width="160" height="150" fill="url(#cabinetFinish)" rx="3" stroke="#5E5349" stroke-width="1" />
+  <rect x="470" y="185" width="140" height="60" fill="url(#glassCounter)" stroke="#38302A" stroke-width="1" />
+  <rect x="470" y="255" width="140" height="60" fill="url(#glassCounter)" stroke="#38302A" stroke-width="1" />
+  <!-- Display Lighting glow in cabinet -->
+  <rect x="472" y="187" width="136" height="6" fill="#FFF8E7" opacity="0.8" />
+  <rect x="472" y="257" width="136" height="6" fill="#FFF8E7" opacity="0.8" />
+
+  <!-- Light Tiled Flooring with Perspective Floor Grid -->
+  <polygon points="120,380 780,380 900,600 0,600" fill="url(#floorGrad)" />
+  <g stroke="#C8C0B2" stroke-width="1" opacity="0.5">
+    <!-- Perspective Floor Joint Lines -->
+    <line x1="220" y1="380" x2="140" y2="600" />
+    <line x1="330" y1="380" x2="290" y2="600" />
+    <line x1="450" y1="380" x2="450" y2="600" />
+    <line x1="570" y1="380" x2="610" y2="600" />
+    <line x1="680" y1="380" x2="760" y2="600" />
+    <!-- Horizontal Tile Grid Lines -->
+    <line x1="90" y1="415" x2="810" y2="415" />
+    <line x1="60" y1="460" x2="840" y2="460" />
+    <line x1="30" y1="520" x2="870" y2="520" />
+  </g>
+
+  <!-- Long Foreground Glass Display Counters (Central Aisle on Both Sides) -->
+  <!-- Left Glass Counter -->
+  <polygon points="80,430 330,410 330,490 80,530" fill="url(#cabinetFinish)" filter="url(#softShadow)" />
+  <polygon points="80,410 330,392 330,420 80,442" fill="url(#glassCounter)" stroke="#A2B5C2" stroke-width="1" />
+  <!-- Watch stands inside counter -->
+  <rect x="130" y="420" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+  <rect x="180" y="416" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+  <rect x="230" y="412" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+  <rect x="280" y="408" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+
+  <!-- Right Glass Counter -->
+  <polygon points="570,410 820,430 820,530 570,490" fill="url(#cabinetFinish)" filter="url(#softShadow)" />
+  <polygon points="570,392 820,410 820,442 570,420" fill="url(#glassCounter)" stroke="#A2B5C2" stroke-width="1" />
+  <!-- Watch stands inside counter -->
+  <rect x="600" y="408" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+  <rect x="650" y="412" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+  <rect x="700" y="416" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+  <rect x="750" y="420" width="20" height="14" rx="2" fill="#FFFFFF" stroke="#B8AE9C" stroke-width="0.8" />
+
+  <!-- Spacious Central Aisle Indicator -->
+  <circle cx="450" cy="500" r="3" fill="#D94B35" />
+  
+  <!-- Architectural Annotation Overlay Badge (Honest provenance) -->
+  <rect x="220" y="555" width="460" height="32" rx="16" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1" filter="url(#softShadow)" />
+  <circle cx="238" cy="571" r="5" fill="#D94B35" />
+  <text x="254" y="575" font-family="'Inter', sans-serif" font-size="10.5" font-weight="600" fill="#242424">VISUAL INTERPRETATION &bull; P. K. WATCH CO. SHOWROOM, LUDHIANA</text>
+</svg>

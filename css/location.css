@@ -1,0 +1,219 @@
+/* ==========================================================================
+   P. K. WATCH CO. — STORE LOCATION STYLESHEET (location.css)
+   Phase 6: Additional Website Pages
+   Integrates with Phase 1 Design System (style.css, responsive.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BREADCRUMBS
+   -------------------------------------------------------------------------- */
+.loc-breadcrumb-nav {
+  background-color: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) 0;
+}
+
+.loc-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.loc-breadcrumbs a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.loc-breadcrumbs a:hover {
+  color: var(--color-brand);
+}
+
+/* --------------------------------------------------------------------------
+   2. PAGE HEADER
+   -------------------------------------------------------------------------- */
+.loc-header-section {
+  padding: var(--space-9) 0 var(--space-8);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.loc-header-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  margin-bottom: var(--space-2);
+}
+
+.loc-main-title {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-3);
+}
+
+.loc-subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   3. LOCATION MAIN TWO-COLUMN GRID
+   -------------------------------------------------------------------------- */
+.loc-main-section {
+  padding: var(--space-10) 0 var(--space-11);
+  background-color: var(--color-bg-primary);
+}
+
+.loc-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   4. STORE DETAILS CARD (LEFT COLUMN)
+   -------------------------------------------------------------------------- */
+.loc-details-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-7);
+  box-shadow: var(--shadow-card);
+}
+
+.loc-store-name {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
+  margin-bottom: var(--space-2);
+}
+
+.loc-city-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 12px;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-brand);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-5);
+}
+
+.loc-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-6);
+}
+
+.loc-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.loc-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.loc-feature-item i {
+  color: var(--color-brand);
+  font-size: var(--text-base);
+  margin-top: 2px;
+}
+
+.loc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* --------------------------------------------------------------------------
+   5. INTERACTIVE MAP CONTAINER (RIGHT COLUMN)
+   -------------------------------------------------------------------------- */
+.loc-map-container {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.loc-map-frame {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  display: block;
+}
+
+.loc-map-footer-bar {
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.loc-map-config-note {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg-secondary);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .loc-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .loc-map-container {
+    min-height: 380px;
+  }
+
+  .loc-map-frame {
+    height: 340px;
+  }
+}
+

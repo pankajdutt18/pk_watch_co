@@ -1,0 +1,781 @@
+/* ==========================================================================
+   P. K. WATCH CO. — PRODUCT CATALOGUE STYLESHEET (shop.css)
+   Phase 3: Product Catalogue, Search, Filtering & Sorting
+   Integrates with Phase 1 Design System (style.css & responsive.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. BREADCRUMBS & SHOP HEADER
+   -------------------------------------------------------------------------- */
+.shop-hero-header {
+  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-6) 0 var(--space-7);
+}
+
+.shop-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.breadcrumb-item a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb-item a:hover {
+  color: var(--color-brand);
+}
+
+.breadcrumb-separator {
+  color: var(--color-border);
+  font-size: 0.6875rem;
+}
+
+.breadcrumb-item.active {
+  color: var(--color-dark);
+  font-weight: var(--fw-semibold);
+}
+
+.shop-page-title {
+  font-size: var(--text-3xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-2);
+}
+
+.shop-page-desc {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  max-width: 720px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. SHOP MAIN LAYOUT (SIDEBAR + MAIN RESULTS)
+   -------------------------------------------------------------------------- */
+.shop-layout-section {
+  padding: var(--space-7) 0 var(--space-9);
+  background-color: var(--color-bg-primary);
+}
+
+.shop-layout-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+/* --------------------------------------------------------------------------
+   3. DESKTOP FILTER SIDEBAR
+   -------------------------------------------------------------------------- */
+.filter-sidebar {
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-5);
+}
+
+.sidebar-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sidebar-title i {
+  color: var(--color-brand);
+  font-size: var(--text-sm);
+}
+
+.btn-clear-all {
+  font-size: var(--text-xs);
+  color: var(--color-brand);
+  font-weight: var(--fw-semibold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.btn-clear-all:hover {
+  color: var(--color-brand-hover);
+}
+
+/* Filter Groups (Accordion Style) */
+.filter-group {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.filter-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  margin-bottom: var(--space-3);
+  text-align: left;
+}
+
+/* Checkbox & Radio Filter Options */
+.filter-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.filter-checkbox-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  padding: 4px 0;
+  user-select: none;
+  transition: color var(--transition-fast);
+}
+
+.filter-checkbox-label:hover {
+  color: var(--color-brand);
+}
+
+.filter-checkbox-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filter-checkbox-label input[type="checkbox"],
+.filter-checkbox-label input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  outline: none;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: all var(--transition-fast);
+  background-color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.filter-checkbox-label input[type="radio"] {
+  border-radius: 50%;
+}
+
+.filter-checkbox-label input:checked {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+}
+
+.filter-checkbox-label input[type="checkbox"]:checked::before {
+  content: "\f00c";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 10px;
+  color: var(--color-white);
+}
+
+.filter-checkbox-label input[type="radio"]:checked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.filter-count {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Price Filter Numeric Inputs & Range Pills */
+.price-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.price-input-group {
+  position: relative;
+  flex: 1;
+}
+
+.price-input-prefix {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.price-number-input {
+  width: 100%;
+  padding: 8px 8px 8px 20px;
+  font-size: var(--text-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.price-number-input:focus {
+  border-color: var(--color-brand);
+}
+
+.btn-price-apply {
+  padding: 8px 12px;
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border-radius: var(--radius-xs);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-price-apply:hover {
+  background-color: var(--color-brand);
+}
+
+.price-range-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.price-pill-btn {
+  padding: 4px 8px;
+  font-size: 0.6875rem;
+  font-weight: var(--fw-medium);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.price-pill-btn:hover,
+.price-pill-btn.active {
+  background-color: var(--color-brand-subtle);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  font-weight: var(--fw-semibold);
+}
+
+/* --------------------------------------------------------------------------
+   4. RESULTS TOOLBAR (SEARCH, COUNT, SORT & VIEW TOGGLE)
+   -------------------------------------------------------------------------- */
+.shop-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.results-count-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.results-count-text strong {
+  color: var(--color-dark);
+}
+
+/* Catalogue Search Input */
+.catalog-search-box {
+  position: relative;
+  min-width: 240px;
+}
+
+.catalog-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.catalog-search-input {
+  width: 100%;
+  padding: 8px 32px 8px 32px;
+  font-size: var(--text-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.catalog-search-input:focus {
+  background-color: var(--color-white);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px var(--color-brand-subtle);
+}
+
+.catalog-search-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  display: none;
+  padding: 4px;
+}
+
+.catalog-search-clear.visible {
+  display: inline-block;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+/* Sort Selector */
+.sort-selector-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort-label {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.sort-select {
+  padding: 8px 28px 8px 12px;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: var(--color-dark);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23242424' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.sort-select:focus {
+  border-color: var(--color-brand);
+}
+
+/* View Mode Toggles (Grid vs List) */
+.view-toggle-group {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.view-toggle-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  color: var(--color-text-secondary);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.view-toggle-btn:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-brand);
+}
+
+.view-toggle-btn.active {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* Mobile Filter Trigger Button (hidden on desktop) */
+.mobile-filter-btn {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. ACTIVE FILTER CHIPS ROW
+   -------------------------------------------------------------------------- */
+.active-chips-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  min-height: 32px;
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 10px;
+  background-color: var(--color-brand-subtle);
+  border: 1px solid rgba(217, 75, 53, 0.25);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-medium);
+  color: var(--color-brand);
+  line-height: 1;
+}
+
+.active-chip-remove {
+  background: none;
+  border: none;
+  color: var(--color-brand);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: transform var(--transition-fast);
+}
+
+.active-chip-remove:hover {
+  transform: scale(1.2);
+}
+
+/* --------------------------------------------------------------------------
+   6. SHOP CATALOGUE PRODUCT GRID (DEFAULT VIEW)
+   -------------------------------------------------------------------------- */
+.shop-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   7. LIST VIEW MODE (.view-list)
+   -------------------------------------------------------------------------- */
+.shop-products-grid.view-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.shop-products-grid.view-list .product-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: stretch;
+}
+
+.shop-products-grid.view-list .product-media {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 180px;
+  border-bottom: none;
+  border-right: 1px solid var(--color-border);
+}
+
+.shop-products-grid.view-list .product-details {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.shop-products-grid.view-list .product-footer {
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. EMPTY STATE COMPONENT
+   -------------------------------------------------------------------------- */
+.catalog-empty-state {
+  display: none;
+  text-align: center;
+  padding: var(--space-9) var(--space-6);
+  background-color: var(--color-bg-secondary);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  margin: var(--space-6) 0;
+}
+
+.catalog-empty-state.visible {
+  display: block;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  color: var(--color-champagne);
+  margin-bottom: var(--space-4);
+}
+
+.empty-state-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-dark);
+  margin-bottom: var(--space-2);
+}
+
+.empty-state-text {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  max-width: 480px;
+  margin: 0 auto var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   9. MOBILE FILTER DRAWER & BACKDROP
+   -------------------------------------------------------------------------- */
+.mobile-filter-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(18, 18, 18, 0.45);
+  z-index: var(--z-overlay);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.mobile-filter-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-filter-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 85%;
+  max-width: 360px;
+  background-color: var(--color-bg-primary);
+  z-index: var(--z-drawer);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform var(--transition-normal);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+  overflow-y: hidden;
+}
+
+.mobile-filter-drawer.open {
+  transform: translateX(0);
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-drawer-title {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-dark);
+}
+
+.mobile-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: var(--text-base);
+  color: var(--color-dark);
+  border-radius: var(--radius-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-drawer-body {
+  padding: var(--space-5);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.mobile-drawer-footer {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mobile-drawer-footer .btn {
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE BREAKPOINTS (CATALOGUE SPECIFIC)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .shop-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .shop-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Hide Desktop Sidebar on Tablets & Mobile */
+  .filter-sidebar {
+    display: none;
+  }
+
+  /* Show Mobile Filter Button */
+  .mobile-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .catalog-search-box {
+    min-width: 100%;
+    order: 2;
+  }
+
+  .toolbar-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-hero-header {
+    padding: var(--space-5) 0 var(--space-6);
+  }
+
+  .shop-page-title {
+    font-size: var(--text-2xl);
+  }
+
+  .shop-results-toolbar {
+    padding: var(--space-4);
+  }
+
+  .shop-products-grid.view-list .product-card {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-products-grid.view-list .product-media {
+    aspect-ratio: 1 / 1;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-products-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .toolbar-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sort-selector-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sort-select {
+    flex: 1;
+  }
+}

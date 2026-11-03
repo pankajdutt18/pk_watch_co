@@ -1,0 +1,186 @@
+/* ==========================================================================
+   P. K. WATCH CO. — RESPONSIVE STYLESHEET
+   Phase 1: Project Setup & Design System
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LAPTOPS & SMALL DESKTOPS (<= 1200px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  :root {
+    --container-padding: var(--space-4); /* 16px */
+  }
+
+  .nav-list {
+    gap: var(--space-4);
+  }
+
+  .hero-heading {
+    font-size: 2.75rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.2fr 0.9fr 0.9fr 1fr;
+    gap: var(--space-5);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. TABLETS & SCREENS (<= 992px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  /* Hide Desktop Navigation & Show Mobile Hamburger Button */
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    text-align: left;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-visual-placeholder {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. MOBILE LANDSCAPE & PHONES (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .header-inner {
+    height: 68px;
+  }
+
+  .wordmark-title {
+    font-size: 1.25rem;
+  }
+
+  .wordmark-location {
+    font-size: 0.5625rem;
+  }
+
+  .hero-section {
+    padding: var(--space-6) 0;
+  }
+
+  .hero-heading {
+    font-size: 2.25rem;
+  }
+
+  .hero-description {
+    font-size: var(--text-base);
+  }
+
+  .phase-banner {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. SMALL MOBILE SCREENS (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --container-padding: var(--space-4);
+  }
+
+  .announcement-bar {
+    font-size: 0.6875rem;
+    padding: var(--space-2) var(--space-2);
+  }
+
+  .header-inner {
+    height: 62px;
+  }
+
+  .wordmark-title {
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+  }
+
+  .wordmark-location {
+    font-size: 0.5rem;
+    letter-spacing: 0.18em;
+  }
+
+  .header-actions {
+    gap: var(--space-2);
+  }
+
+  .action-icon-link {
+    width: 36px;
+    height: 36px;
+    font-size: var(--text-sm);
+  }
+
+  .mobile-menu-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: var(--text-base);
+  }
+
+  .hero-section {
+    padding: var(--space-5) 0;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.6875rem;
+  }
+
+  .hero-heading {
+    font-size: 1.85rem;
+    line-height: 1.2;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .placeholder-card {
+    padding: var(--space-5);
+  }
+
+  .placeholder-title {
+    font-size: var(--text-xl);
+  }
+}
+

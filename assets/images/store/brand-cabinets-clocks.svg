@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="100%" height="100%" role="img" aria-label="P. K. Watch Co. Brand Cabinets and Wall Horology Concept Illustration">
+  <defs>
+    <linearGradient id="wallCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCFAF5" />
+      <stop offset="100%" stop-color="#ECE5D8" />
+    </linearGradient>
+    <linearGradient id="clockWood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B291A" />
+      <stop offset="60%" stop-color="#36170E" />
+      <stop offset="100%" stop-color="#1F0C07" />
+    </linearGradient>
+    <linearGradient id="cabinetDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26211C" />
+      <stop offset="100%" stop-color="#14110E" />
+    </linearGradient>
+    <linearGradient id="dialGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FDFBF7" />
+    </linearGradient>
+    <linearGradient id="cabinetGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#E2F0F9" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#BFDCEE" stop-opacity="0.6" />
+    </linearGradient>
+    <filter id="clockShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1A1510" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <!-- Showroom Background Wall -->
+  <rect width="900" height="600" fill="url(#wallCream)" />
+
+  <!-- Upper Wall Molding -->
+  <rect x="0" y="0" width="900" height="28" fill="#F4EFE6" stroke="#DCD6CA" stroke-width="1" />
+  <rect x="0" y="24" width="900" height="6" fill="#D4AF37" opacity="0.6" />
+
+  <!-- SECTION 1: WALL-MOUNTED HOROLOGY CLOCK GALLERY (Upper Half) -->
+  <g filter="url(#clockShadow)">
+    <!-- Clock 1: Heritage Vintage Roman Wall Clock (Left) -->
+    <circle cx="160" cy="150" r="65" fill="url(#clockWood)" stroke="#1F0C07" stroke-width="4" />
+    <circle cx="160" cy="150" r="56" fill="#D4AF37" />
+    <circle cx="160" cy="150" r="51" fill="url(#dialGrad)" stroke="#26211C" stroke-width="1" />
+    <!-- Roman Numerals (XII, III, VI, IX) -->
+    <text x="160" y="116" font-family="'Playfair Display', serif" font-size="12" font-weight="bold" fill="#241E19" text-anchor="middle">XII</text>
+    <text x="196" y="154" font-family="'Playfair Display', serif" font-size="11" font-weight="bold" fill="#241E19" text-anchor="middle">III</text>
+    <text x="160" y="192" font-family="'Playfair Display', serif" font-size="12" font-weight="bold" fill="#241E19" text-anchor="middle">VI</text>
+    <text x="124" y="154" font-family="'Playfair Display', serif" font-size="11" font-weight="bold" fill="#241E19" text-anchor="middle">IX</text>
+    <!-- Hands & Center Pin -->
+    <circle cx="160" cy="150" r="3" fill="#D94B35" />
+    <line x1="160" y1="150" x2="160" y2="125" stroke="#1F0C07" stroke-width="2.5" />
+    <line x1="160" y1="150" x2="182" y2="150" stroke="#1F0C07" stroke-width="2" />
+
+    <!-- Clock 2: Large Statement Regulator Pendulum Clock (Center) -->
+    <rect x="390" y="60" width="120" height="230" rx="6" fill="url(#clockWood)" stroke="#1A0A05" stroke-width="3" />
+    <!-- Top arch header -->
+    <path d="M 390,75 Q 450,45 510,75 Z" fill="#D4AF37" />
+    <!-- Upper Dial Chamber -->
+    <circle cx="450" cy="120" r="42" fill="#D4AF37" />
+    <circle cx="450" cy="120" r="38" fill="url(#dialGrad)" stroke="#1F0C07" stroke-width="1" />
+    <circle cx="450" cy="120" r="2.5" fill="#D94B35" />
+    <line x1="450" y1="120" x2="450" y2="95" stroke="#1F0C07" stroke-width="2" />
+    <line x1="450" y1="120" x2="470" y2="125" stroke="#1F0C07" stroke-width="1.5" />
+    <!-- Lower Pendulum Glass Chamber -->
+    <rect x="410" y="175" width="80" height="100" fill="#1C1815" rx="3" stroke="#D4AF37" stroke-width="1.5" />
+    <!-- Swinging Brass Pendulum -->
+    <line x1="450" y1="175" x2="446" y2="245" stroke="#D4AF37" stroke-width="2" />
+    <circle cx="446" cy="252" r="14" fill="#D4AF37" stroke="#996515" stroke-width="2" />
+
+    <!-- Clock 3: Minimalist Teakwood Round Clock (Right) -->
+    <circle cx="740" cy="150" r="60" fill="#9C6644" stroke="#7F4F24" stroke-width="3" />
+    <circle cx="740" cy="150" r="52" fill="#E6CCB2" stroke="#B08968" stroke-width="1.5" />
+    <circle cx="740" cy="150" r="3" fill="#D94B35" />
+    <line x1="740" y1="150" x2="740" y2="115" stroke="#2B1E16" stroke-width="2" />
+    <line x1="740" y1="150" x2="765" y2="150" stroke="#2B1E16" stroke-width="1.5" />
+    <!-- Modern Hour Indices -->
+    <rect x="739" y="102" width="2" height="8" fill="#582F0E" />
+    <rect x="782" y="149" width="8" height="2" fill="#582F0E" />
+    <rect x="739" y="190" width="2" height="8" fill="#582F0E" />
+    <rect x="690" y="149" width="8" height="2" fill="#582F0E" />
+  </g>
+
+  <!-- SECTION 2: DEDICATED WATCH-BRAND DISPLAY CABINETS (Lower Half) -->
+  <!-- Floor Base line -->
+  <line x1="0" y1="580" x2="900" y2="580" stroke="#C4B8A3" stroke-width="4" />
+
+  <!-- Cabinet 1: Fossil Showcase Cabinet -->
+  <g>
+    <rect x="60" y="320" width="220" height="260" fill="url(#cabinetDark)" stroke="#0E0C0A" stroke-width="3" rx="4" />
+    <!-- Brand Header Plaque -->
+    <rect x="70" y="330" width="200" height="36" fill="#D94B35" rx="3" />
+    <text x="170" y="354" font-family="'Inter', sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">FOSSIL</text>
+    <!-- Interior Shelving with Spotlights -->
+    <rect x="75" y="375" width="190" height="190" fill="#FFFDF8" stroke="#DCD6CC" stroke-width="1" />
+    <line x1="75" y1="440" x2="265" y2="440" stroke="#D4AF37" stroke-width="2" />
+    <line x1="75" y1="500" x2="265" y2="500" stroke="#D4AF37" stroke-width="2" />
+    <!-- Glass Door Reflection -->
+    <rect x="75" y="375" width="190" height="190" fill="url(#cabinetGlass)" />
+    <!-- Watch Stands on Shelves -->
+    <circle cx="110" cy="425" r="7" fill="#D4AF37" />
+    <circle cx="170" cy="425" r="8" fill="#1C1815" stroke="#D4AF37" stroke-width="1.5" />
+    <circle cx="230" cy="425" r="7" fill="#D4AF37" />
+    <circle cx="140" cy="485" r="7.5" fill="#D4AF37" />
+    <circle cx="200" cy="485" r="8" fill="#D94B35" />
+  </g>
+
+  <!-- Cabinet 2: Seiko & Casio Dual Brand Showcase -->
+  <g>
+    <rect x="340" y="320" width="220" height="260" fill="url(#cabinetDark)" stroke="#0E0C0A" stroke-width="3" rx="4" />
+    <rect x="350" y="330" width="200" height="36" fill="#18181B" rx="3" stroke="#D4AF37" stroke-width="1" />
+    <text x="450" y="354" font-family="'Inter', sans-serif" font-size="13" font-weight="bold" fill="#FDE047" text-anchor="middle" letter-spacing="3">SEIKO &bull; CASIO</text>
+    <rect x="355" y="375" width="190" height="190" fill="#FFFDF8" stroke="#DCD6CC" stroke-width="1" />
+    <line x1="355" y1="440" x2="545" y2="440" stroke="#D4AF37" stroke-width="2" />
+    <line x1="355" y1="500" x2="545" y2="500" stroke="#D4AF37" stroke-width="2" />
+    <rect x="355" y="375" width="190" height="190" fill="url(#cabinetGlass)" />
+    <circle cx="390" cy="425" r="7.5" fill="#D4AF37" />
+    <circle cx="450" cy="425" r="8.5" fill="#0284C7" stroke="#D4AF37" stroke-width="1.5" />
+    <circle cx="510" cy="425" r="7.5" fill="#D4AF37" />
+    <circle cx="420" cy="485" r="8" fill="#16A34A" />
+    <circle cx="480" cy="485" r="7.5" fill="#D4AF37" />
+  </g>
+
+  <!-- Cabinet 3: Michael Kors & Armani Showcase -->
+  <g>
+    <rect x="620" y="320" width="220" height="260" fill="url(#cabinetDark)" stroke="#0E0C0A" stroke-width="3" rx="4" />
+    <rect x="630" y="330" width="200" height="36" fill="#1E293B" rx="3" />
+    <text x="730" y="354" font-family="'Inter', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">MICHAEL KORS</text>
+    <rect x="635" y="375" width="190" height="190" fill="#FFFDF8" stroke="#DCD6CC" stroke-width="1" />
+    <line x1="635" y1="440" x2="825" y2="440" stroke="#D4AF37" stroke-width="2" />
+    <line x1="635" y1="500" x2="825" y2="500" stroke="#D4AF37" stroke-width="2" />
+    <rect x="635" y="375" width="190" height="190" fill="url(#cabinetGlass)" />
+    <circle cx="670" cy="425" r="8" fill="#F43F5E" stroke="#D4AF37" stroke-width="1.5" />
+    <circle cx="730" cy="425" r="8" fill="#D4AF37" />
+    <circle cx="790" cy="425" r="8" fill="#D4AF37" />
+    <circle cx="700" cy="485" r="7.5" fill="#D4AF37" />
+    <circle cx="760" cy="485" r="8" fill="#F59E0B" />
+  </g>
+
+  <!-- Concept Notice Banner -->
+  <rect x="170" y="555" width="560" height="28" rx="14" fill="#1C1815" opacity="0.9" />
+  <text x="450" y="574" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#FAF5ED" text-anchor="middle" letter-spacing="1">
+    Illustrative Concept Rendering &bull; Brand Cabinets &amp; Wall Horology, Ludhiana Showroom
+  </text>
+</svg>
+

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%" role="img" aria-label="Watch Photography Placeholder Area">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDFBF7" />
+      <stop offset="100%" stop-color="#EFECE6" />
+    </linearGradient>
+    <linearGradient id="caseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECE7DF" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DCD6CC" />
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C5AA78" />
+      <stop offset="100%" stop-color="#A58954" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#242424" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="600" height="600" fill="url(#bgGrad)" rx="8" />
+
+  <!-- Grid Guide Lines (Subtle Architecture) -->
+  <circle cx="300" cy="300" r="230" fill="none" stroke="#E2DED6" stroke-width="1" stroke-dasharray="4 6" opacity="0.8" />
+  <circle cx="300" cy="300" r="170" fill="none" stroke="#E2DED6" stroke-width="1" stroke-dasharray="2 4" opacity="0.6" />
+
+  <!-- Watch Strap - Top -->
+  <path d="M 245 80 L 250 200 L 350 200 L 355 80 Z" fill="#333333" filter="url(#softShadow)" />
+  <line x1="260" y1="90" x2="260" y2="190" stroke="#444444" stroke-width="2" stroke-dasharray="4 4" />
+  <line x1="340" y1="90" x2="340" y2="190" stroke="#444444" stroke-width="2" stroke-dasharray="4 4" />
+
+  <!-- Watch Strap - Bottom -->
+  <path d="M 250 400 L 245 520 L 355 520 L 350 400 Z" fill="#333333" filter="url(#softShadow)" />
+  <line x1="260" y1="410" x2="260" y2="510" stroke="#444444" stroke-width="2" stroke-dasharray="4 4" />
+  <line x1="340" y1="410" x2="340" y2="510" stroke="#444444" stroke-width="2" stroke-dasharray="4 4" />
+
+  <!-- Watch Case Outer & Crown -->
+  <rect x="424" y="286" width="16" height="28" rx="4" fill="#B0A99F" />
+  <circle cx="300" cy="300" r="130" fill="url(#caseGrad)" stroke="#B69A65" stroke-width="2.5" filter="url(#softShadow)" />
+  <circle cx="300" cy="300" r="118" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1.5" />
+
+  <!-- Hour Indices -->
+  <g stroke="#242424" stroke-width="2.5" stroke-linecap="round">
+    <line x1="300" y1="192" x2="300" y2="206" stroke="#D94B35" stroke-width="3" /> <!-- 12 o'clock red-orange -->
+    <line x1="300" y1="394" x2="300" y2="408" /> <!-- 6 o'clock -->
+    <line x1="192" y1="300" x2="206" y2="300" /> <!-- 9 o'clock -->
+    <line x1="394" y1="300" x2="408" y2="300" /> <!-- 3 o'clock -->
+    
+    <line x1="355" y1="205" x2="347" y2="218" opacity="0.6" /> <!-- 1 -->
+    <line x1="395" y1="245" x2="382" y2="253" opacity="0.6" /> <!-- 2 -->
+    <line x1="395" y1="355" x2="382" y2="347" opacity="0.6" /> <!-- 4 -->
+    <line x1="355" y1="395" x2="347" y2="382" opacity="0.6" /> <!-- 5 -->
+    <line x1="245" y1="395" x2="253" y2="382" opacity="0.6" /> <!-- 7 -->
+    <line x1="205" y1="355" x2="218" y2="347" opacity="0.6" /> <!-- 8 -->
+    <line x1="205" y1="245" x2="218" y2="253" opacity="0.6" /> <!-- 10 -->
+    <line x1="245" y1="205" x2="253" y2="218" opacity="0.6" /> <!-- 11 -->
+  </g>
+
+  <!-- Watch Hands (Showing 10:10 Classic Retail Display) -->
+  <!-- Hour Hand -->
+  <line x1="300" y1="300" x2="245" y2="235" stroke="#242424" stroke-width="4.5" stroke-linecap="round" />
+  <!-- Minute Hand -->
+  <line x1="300" y1="300" x2="365" y2="225" stroke="#242424" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Second Hand (Brand Red-Orange) -->
+  <line x1="300" y1="318" x2="300" y2="200" stroke="#D94B35" stroke-width="1.5" stroke-linecap="round" />
+  <circle cx="300" cy="300" r="5" fill="#D94B35" />
+  <circle cx="300" cy="300" r="2.5" fill="#FFFFFF" />
+
+  <!-- Center Brand Placeholder Watermark -->
+  <text x="300" y="260" text-anchor="middle" font-family="'Playfair Display', serif" font-size="12" font-weight="700" fill="#242424" letter-spacing="2">P. K. WATCH CO.</text>
+  <text x="300" y="274" text-anchor="middle" font-family="'Inter', sans-serif" font-size="7.5" font-weight="500" fill="#B69A65" letter-spacing="1.5">LUDHIANA</text>
+
+  <!-- Placeholder Information Overlay Badge -->
+  <rect x="150" y="534" width="300" height="34" rx="17" fill="#FFFFFF" stroke="#E8E5DF" stroke-width="1" />
+  <circle cx="170" cy="551" r="5" fill="#D94B35" />
+  <text x="184" y="555" font-family="'Inter', sans-serif" font-size="10.5" font-weight="500" fill="#737373">RESERVED HERO ASSET AREA &bull; PHASE 2</text>
+</svg>

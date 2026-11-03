@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" role="img" aria-label="Women's Watches Category">
+  <defs>
+    <radialGradient id="wBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F9F6F0" />
+    </radialGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCEAE1" />
+      <stop offset="40%" stop-color="#EBBCA7" />
+      <stop offset="80%" stop-color="#D49981" />
+      <stop offset="100%" stop-color="#A66850" />
+    </linearGradient>
+    <radialGradient id="mopDial" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#F7F1EB" />
+      <stop offset="100%" stop-color="#EAE0D6" />
+    </radialGradient>
+    <filter id="wShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#804B35" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" fill="url(#wBg)" rx="8" />
+
+  <g filter="url(#wShadow)">
+    <!-- Slender Rose Gold Mesh Strap (Top) -->
+    <path d="M 224 50 L 228 165 L 272 165 L 276 50 Z" fill="url(#roseGold)" />
+    <!-- Fine mesh crosshatch lines -->
+    <line x1="225" y1="70" x2="275" y2="70" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+    <line x1="226" y1="95" x2="274" y2="95" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+    <line x1="227" y1="120" x2="273" y2="120" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+    <line x1="227" y1="145" x2="273" y2="145" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+
+    <!-- Slender Rose Gold Mesh Strap (Bottom) -->
+    <path d="M 228 335 L 224 450 L 276 450 L 272 335 Z" fill="url(#roseGold)" />
+    <line x1="227" y1="355" x2="273" y2="355" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+    <line x1="227" y1="380" x2="273" y2="380" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+    <line x1="226" y1="405" x2="274" y2="405" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+    <line x1="225" y1="430" x2="275" y2="430" stroke="#FFFFFF" stroke-width="1" opacity="0.6" />
+
+    <!-- Delicate Crown with Cabochon -->
+    <rect x="352" y="242" width="12" height="16" rx="3" fill="url(#roseGold)" />
+    <circle cx="363" cy="250" r="3" fill="#D94B35" />
+
+    <!-- Slim Outer Case -->
+    <circle cx="250" cy="250" r="105" fill="url(#roseGold)" stroke="#A66850" stroke-width="1.5" />
+    <!-- Crystal Bezel Ring (Sparkle Dots) -->
+    <circle cx="250" cy="250" r="96" fill="#FDF7F3" stroke="#D49981" stroke-width="1" />
+    <circle cx="250" cy="250" r="96" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="2 4" />
+
+    <!-- Mother of Pearl Dial -->
+    <circle cx="250" cy="250" r="88" fill="url(#mopDial)" stroke="#D49981" stroke-width="1" />
+
+    <!-- Diamond Index Dots -->
+    <g fill="#A66850">
+      <circle cx="250" cy="176" r="3" fill="#D94B35" />
+      <circle cx="250" cy="324" r="2.5" />
+      <circle cx="176" cy="250" r="2.5" />
+      <circle cx="324" cy="250" r="2.5" />
+      <circle cx="287" cy="186" r="2" />
+      <circle cx="314" cy="213" r="2" />
+      <circle cx="314" cy="287" r="2" />
+      <circle cx="287" cy="314" r="2" />
+      <circle cx="213" cy="314" r="2" />
+      <circle cx="186" cy="287" r="2" />
+      <circle cx="186" cy="213" r="2" />
+      <circle cx="213" cy="186" r="2" />
+    </g>
+
+    <!-- Slender Rose Gold Leaf Hands -->
+    <line x1="250" y1="250" x2="220" y2="205" stroke="#A66850" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="250" y1="250" x2="285" y2="195" stroke="#A66850" stroke-width="1.6" stroke-linecap="round" />
+    <circle cx="250" cy="250" r="3" fill="#A66850" />
+  </g>
+</svg>

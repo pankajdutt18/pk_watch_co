@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="100%" height="100%" role="img" aria-label="P. K. Watch Co. Street-Facing Storefront Exterior Concept Illustration">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EAEFF5" />
+      <stop offset="100%" stop-color="#FAF8F5" />
+    </linearGradient>
+    <linearGradient id="signBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D94B35" />
+      <stop offset="50%" stop-color="#E85A44" />
+      <stop offset="100%" stop-color="#C2361E" />
+    </linearGradient>
+    <linearGradient id="glassWindow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#EAF4FA" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#D6E6F2" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="facadeWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4EFE6" />
+      <stop offset="100%" stop-color="#E2DBD0" />
+    </linearGradient>
+    <linearGradient id="pavementGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D5CEBE" />
+      <stop offset="100%" stop-color="#BDB4A1" />
+    </linearGradient>
+    <filter id="storeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#141210" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="900" height="600" fill="url(#skyGrad)" />
+
+  <!-- Upper Building Facade -->
+  <rect x="60" y="40" width="780" height="460" fill="url(#facadeWall)" stroke="#D0C7B8" stroke-width="2" />
+  
+  <!-- Architectural Cornice / Top Trim -->
+  <rect x="50" y="30" width="800" height="24" fill="#2B2621" rx="2" />
+  <rect x="55" y="50" width="790" height="8" fill="#D4AF37" opacity="0.6" />
+
+  <!-- Prominent Red-Orange Store Signage Fascia -->
+  <g filter="url(#storeShadow)">
+    <rect x="90" y="70" width="720" height="110" rx="6" fill="url(#signBg)" stroke="#A82813" stroke-width="3" />
+    <!-- Gold accent border -->
+    <rect x="98" y="78" width="704" height="94" rx="4" fill="none" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.75" />
+    
+    <!-- Signage Typography -->
+    <text x="450" y="132" font-family="'Playfair Display', Georgia, serif" font-size="46" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">
+      P. K. WATCH CO<tspan fill="#FDE047">.</tspan>
+    </text>
+    <text x="450" y="160" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#FEE2E2" text-anchor="middle" letter-spacing="5">
+      MULTI-BRAND TIMEPIECE SHOWROOM &bull; LUDHIANA, PUNJAB
+    </text>
+  </g>
+
+  <!-- Storefront Ground Architecture -->
+  <rect x="90" y="190" width="720" height="310" fill="#1C1815" stroke="#100E0C" stroke-width="3" />
+
+  <!-- Left Display Window (Illuminated) -->
+  <rect x="110" y="210" width="220" height="260" fill="#FFFDF8" stroke="#3D352E" stroke-width="2" />
+  <rect x="110" y="210" width="220" height="260" fill="url(#glassWindow)" />
+  <!-- Display Pedestals inside Left Window -->
+  <rect x="135" y="380" width="50" height="70" fill="#2E2822" rx="2" />
+  <rect x="195" y="350" width="50" height="100" fill="#D94B35" rx="2" />
+  <rect x="255" y="390" width="50" height="60" fill="#2E2822" rx="2" />
+  <!-- Watch silhouettes on pedestals -->
+  <circle cx="160" cy="365" r="10" fill="#D4AF37" />
+  <circle cx="220" cy="335" r="12" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2" />
+  <circle cx="280" cy="375" r="10" fill="#D4AF37" />
+  <text x="220" y="240" font-family="'Inter', sans-serif" font-size="10" font-weight="bold" fill="#786B5D" text-anchor="middle" letter-spacing="2">LUXURY WRISTWATCHES</text>
+
+  <!-- Center Double Glass Entrance Doors -->
+  <rect x="350" y="210" width="200" height="270" fill="#221D18" stroke="#3D352E" stroke-width="3" />
+  <rect x="355" y="215" width="90" height="260" fill="url(#glassWindow)" stroke="#4A3F35" stroke-width="1.5" />
+  <rect x="455" y="215" width="90" height="260" fill="url(#glassWindow)" stroke="#4A3F35" stroke-width="1.5" />
+  <!-- Stainless steel handles -->
+  <rect x="435" y="320" width="4" height="60" fill="#E2E8F0" rx="2" />
+  <rect x="461" y="320" width="4" height="60" fill="#E2E8F0" rx="2" />
+  <!-- Welcoming showroom glow through door -->
+  <circle cx="450" cy="270" r="40" fill="#FFFBEB" opacity="0.45" />
+
+  <!-- Right Display Window (Illuminated Wall Clocks & Watches) -->
+  <rect x="570" y="210" width="220" height="260" fill="#FFFDF8" stroke="#3D352E" stroke-width="2" />
+  <rect x="570" y="210" width="220" height="260" fill="url(#glassWindow)" />
+  <!-- Wall clock silhouette in right window -->
+  <circle cx="680" cy="275" r="28" fill="#F8FAFC" stroke="#2B2621" stroke-width="4" />
+  <circle cx="680" cy="275" r="2" fill="#D94B35" />
+  <line x1="680" y1="275" x2="680" y2="258" stroke="#1E1915" stroke-width="2" />
+  <line x1="680" y1="275" x2="692" y2="275" stroke="#1E1915" stroke-width="1.5" />
+  <!-- Watch pedestals -->
+  <rect x="595" y="380" width="50" height="70" fill="#2E2822" rx="2" />
+  <rect x="655" y="350" width="50" height="100" fill="#2E2822" rx="2" />
+  <rect x="715" y="380" width="50" height="70" fill="#D94B35" rx="2" />
+  <circle cx="620" cy="365" r="10" fill="#D4AF37" />
+  <circle cx="680" cy="335" r="11" fill="#D4AF37" />
+  <circle cx="740" cy="365" r="10" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2" />
+  <text x="680" y="235" font-family="'Inter', sans-serif" font-size="10" font-weight="bold" fill="#786B5D" text-anchor="middle" letter-spacing="2">PREMIUM HOROLOGY</text>
+
+  <!-- Pavement / Sidewalk -->
+  <rect x="0" y="500" width="900" height="100" fill="url(#pavementGrad)" />
+  <line x1="0" y1="500" x2="900" y2="500" stroke="#8C816E" stroke-width="2" />
+  <!-- Pavement Flagstone Lines -->
+  <line x1="120" y1="500" x2="80" y2="600" stroke="#A89F8D" stroke-width="1.5" />
+  <line x1="280" y1="500" x2="250" y2="600" stroke="#A89F8D" stroke-width="1.5" />
+  <line x1="450" y1="500" x2="450" y2="600" stroke="#A89F8D" stroke-width="1.5" />
+  <line x1="620" y1="500" x2="650" y2="600" stroke="#A89F8D" stroke-width="1.5" />
+  <line x1="780" y1="500" x2="820" y2="600" stroke="#A89F8D" stroke-width="1.5" />
+
+  <!-- Illustrative Concept Notice Banner -->
+  <rect x="180" y="555" width="540" height="28" rx="14" fill="#1C1815" opacity="0.9" />
+  <text x="450" y="574" font-family="'Inter', sans-serif" font-size="11" font-weight="500" fill="#FAF5ED" text-anchor="middle" letter-spacing="1">
+    Illustrative Concept Rendering &bull; P. K. Watch Co. Storefront, Ludhiana
+  </text>
+</svg>
+
