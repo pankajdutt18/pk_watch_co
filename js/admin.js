@@ -537,7 +537,14 @@
       document.getElementById('upload-product-form').reset();
       uploadedImageDataURL = '';
       const previewImg = document.getElementById('image-upload-preview');
-      if (previewImg) previewImg.src = DEFAULT_WATCH_IMAGE;
+      const placeholder = document.getElementById('image-upload-placeholder');
+      if (previewImg) {
+        previewImg.src = '';
+        previewImg.style.display = 'none';
+      }
+      if (placeholder) {
+        placeholder.style.display = 'block';
+      }
 
       renderInventoryTable();
 
@@ -564,7 +571,14 @@
     reader.onload = function (evt) {
       uploadedImageDataURL = evt.target.result;
       const previewImg = document.getElementById('image-upload-preview');
-      if (previewImg) previewImg.src = uploadedImageDataURL;
+      const placeholder = document.getElementById('image-upload-placeholder');
+      if (previewImg) {
+        previewImg.src = uploadedImageDataURL;
+        previewImg.style.display = 'block';
+      }
+      if (placeholder) {
+        placeholder.style.display = 'none';
+      }
     };
     reader.readAsDataURL(file);
   }
@@ -599,6 +613,23 @@
         renderOrdersSection();
       });
     });
+
+    // 3b. Clear All Orders History Button
+    const clearBtn = document.getElementById('btn-clear-all-orders');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        if (confirm('Are you sure you want to clear all customer orders history? This will remove all order records.')) {
+          saveOrders([]);
+          if (window.PKStorage && window.PKStorage.isAvailable()) {
+            window.PKStorage.remove('pk_last_demo_order');
+          }
+          renderOrdersSection();
+          if (window.PKComponents && window.PKComponents.showToast) {
+            window.PKComponents.showToast('All customer order records have been cleared.', 'info');
+          }
+        }
+      });
+    }
 
     // 4. Product Upload Form
     const uploadForm = document.getElementById('upload-product-form');
@@ -664,3 +695,4 @@
   document.addEventListener('DOMContentLoaded', init);
 
 })();
+

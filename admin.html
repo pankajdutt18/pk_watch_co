@@ -29,12 +29,15 @@
       
       <!-- Brand Header -->
       <div class="login-brand-header">
+        <div class="login-security-badge">
+          <i class="fa-solid fa-shield-halved"></i> Secure Showroom Portal
+        </div>
         <div class="login-brand-icon">
           <i class="fa-solid fa-user-shield"></i>
         </div>
         <h1 class="login-title">Admin Portal</h1>
         <p class="login-subtitle">
-          P. K. WATCH CO. Showroom &bull; Fountain Chowk, Ludhiana
+          P. K. WATCH CO. &bull; Fountain Chowk, Ludhiana
         </p>
       </div>
 
@@ -53,8 +56,8 @@
               type="email" 
               id="admin-email" 
               class="login-input" 
-              placeholder="name@domain.com" 
-              value="duttp322@gmail.com" 
+              placeholder="Enter administrator email" 
+              value="" 
               required
               autocomplete="username"
             >
@@ -70,8 +73,8 @@
               type="password" 
               id="admin-password" 
               class="login-input" 
-              placeholder="Enter password" 
-              value="123456" 
+              placeholder="Enter secret password" 
+              value="" 
               required
               autocomplete="current-password"
             >
@@ -88,10 +91,10 @@
 
       </form>
 
-      <!-- Credentials Hint Box -->
-      <div class="login-credentials-hint">
-        <i class="fa-solid fa-key" style="color: var(--color-brand); margin-right: 4px;"></i>
-        Authorized Access: <code>duttp322@gmail.com</code> &bull; Password: <code>123456</code>
+      <!-- Security Notice -->
+      <div class="login-security-notice">
+        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+        <strong>Restricted Access:</strong> Authorized P. K. WATCH CO. management only. All administrative access attempts are monitored and logged.
       </div>
 
       <div style="text-align: center; margin-top: var(--space-4);">
@@ -231,6 +234,10 @@
             <button type="button" class="stage-pill-btn" data-stage="out-for-delivery">Out for Delivery</button>
             <button type="button" class="stage-pill-btn" data-stage="delivered">Delivered</button>
           </div>
+
+          <button type="button" id="btn-clear-all-orders" class="btn btn-outline-dark btn-sm" style="font-size: 0.75rem; color: #DC2626; border-color: #FCA5A5; padding: 6px 12px;" title="Clear all customer orders history">
+            <i class="fa-solid fa-trash-can"></i> Clear Orders History
+          </button>
         </div>
 
         <!-- Orders Cards Container -->
@@ -363,7 +370,7 @@
                   id="new-prod-movement" 
                   class="form-input" 
                   placeholder="e.g. Automatic 3-Hand, Quartz Chronograph" 
-                  value="Automatic Horology Calibre"
+                  value=""
                 >
               </div>
 
@@ -374,7 +381,7 @@
                   id="new-prod-case" 
                   class="form-input" 
                   placeholder="e.g. 42mm, 38mm" 
-                  value="42mm"
+                  value=""
                 >
               </div>
 
@@ -385,7 +392,7 @@
                   id="new-prod-strap" 
                   class="form-input" 
                   placeholder="e.g. Solid Stainless Steel, Italian Leather" 
-                  value="Stainless Steel Bracelet"
+                  value=""
                 >
               </div>
 
@@ -396,7 +403,7 @@
                   id="new-prod-water" 
                   class="form-input" 
                   placeholder="e.g. 50m / 5 ATM, 100m" 
-                  value="50m / 5 ATM"
+                  value=""
                 >
               </div>
             </div>
@@ -416,18 +423,24 @@
               <label class="form-label">Product Image <span class="req">*</span></label>
               
               <div class="image-upload-preview-zone" onclick="document.getElementById('new-prod-image-file').click()">
+                <div id="image-upload-placeholder" style="padding: var(--space-3) 0;">
+                  <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFF1EE; color: var(--color-brand); display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 8px;">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                  </div>
+                  <div style="font-size: var(--text-sm); font-weight: 600; color: var(--color-dark); margin-bottom: 2px;">
+                    Click to Upload Watch Photo from Device
+                  </div>
+                  <div style="font-size: var(--text-xs); color: var(--color-text-secondary);">
+                    Supports JPG, PNG, WEBP (Instant preview and local storage)
+                  </div>
+                </div>
                 <img 
                   id="image-upload-preview" 
-                  src="assets/images/products/watch 1.jpeg" 
+                  src="" 
                   alt="Product Preview" 
                   class="upload-preview-img"
+                  style="display: none;"
                 >
-                <div style="font-size: var(--text-sm); font-weight: 600; color: var(--color-dark); margin-bottom: 4px;">
-                  <i class="fa-solid fa-cloud-arrow-up" style="color: var(--color-brand); margin-right: 6px;"></i> Click to Upload Photo from Device
-                </div>
-                <div style="font-size: var(--text-xs); color: var(--color-text-secondary);">
-                  Supports JPG, PNG, WEBP (Instant preview and storage)
-                </div>
               </div>
 
               <input 
@@ -505,3 +518,4 @@
 
 </body>
 </html>
+

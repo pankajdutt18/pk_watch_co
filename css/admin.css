@@ -178,25 +178,37 @@
   75% { transform: translateX(5px); }
 }
 
-.login-credentials-hint {
-  margin-top: var(--space-6);
-  background-color: #FAF8F5;
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
-  text-align: center;
-  line-height: 1.5;
+.login-security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #64748B;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
 }
 
-.login-credentials-hint code {
-  color: var(--color-dark);
-  font-weight: var(--fw-bold);
-  background: var(--color-white);
-  padding: 2px 6px;
-  border-radius: 3px;
+.login-security-notice {
+  margin-top: var(--space-6);
+  padding: 12px 14px;
+  background-color: #FAF8F5;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.55;
+}
+
+.login-security-notice i {
+  color: var(--color-champagne);
+  margin-right: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -728,3 +740,4 @@
     grid-template-columns: 1fr;
   }
 }
+
