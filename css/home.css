@@ -1000,6 +1000,7 @@
 
 .pk-video-frame {
   position: relative;
+  z-index: 2;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 14px;
