@@ -13,7 +13,12 @@
     global.PKHomepageData = {
       categories: global.PKProducts.getCategories(),
       get brands() {
-        return global.PKProducts.getBrands().filter(b => ['Fossil', 'Armani Exchange', 'Michael Kors', 'Emporio Armani', 'Diesel', 'Guess', 'Boss', 'Calvin Klein'].includes(b.name));
+        const realBrands = [
+          'Casio', 'Fossil', 'Titan', 'Fastrack', 'Sonata', 'Timex',
+          'Tommy Hilfiger', 'Armani Exchange', 'Police', 'Movado',
+          'Seiko', 'Giordano', 'Swiss Eagle', 'Maxima'
+        ];
+        return global.PKProducts.getBrands().filter(b => realBrands.includes(b.name));
       },
       get featuredProducts() {
         const all = global.PKProducts.getAll();

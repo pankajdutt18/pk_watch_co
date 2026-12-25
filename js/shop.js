@@ -73,7 +73,7 @@
     // 1. Category param
     if (params.has('category')) {
       const cat = params.get('category').toLowerCase().trim();
-      const validCategories = ['mens', 'womens', 'smartwatches', 'clocks'];
+      const validCategories = ['mens', 'womens', 'smartwatches', 'luxury-dress', 'everyday-analog', 'clocks'];
       if (validCategories.includes(cat)) {
         filterState.category = cat;
       }
@@ -188,8 +188,8 @@
     const html = allBrands.map(b => {
       const bKey = b.name.toLowerCase();
       const count = brandCounts[bKey] || 0;
-      if (count === 0) return '';
       const isChecked = filterState.brands.includes(bKey);
+      const countLabel = count > 0 ? `(${count})` : '(Showroom)';
 
       return `
         <label class="filter-checkbox-label">
@@ -202,7 +202,7 @@
             >
             <span>${b.name}</span>
           </span>
-          <span class="filter-count">(${count})</span>
+          <span class="filter-count">${countLabel}</span>
         </label>
       `;
     }).join('');
@@ -239,6 +239,12 @@
         const pCat = (window.PKProducts && typeof window.PKProducts.normalizeCategory === 'function')
           ? window.PKProducts.normalizeCategory(p.category)
           : (p.category || '').toLowerCase();
+        if (filterState.category === 'luxury-dress') {
+          return pCat === 'luxury-dress' || p.price >= 15000 || (p.movement || '').toLowerCase().includes('automatic') || (p.description || '').toLowerCase().includes('dress');
+        }
+        if (filterState.category === 'everyday-analog') {
+          return pCat === 'everyday-analog' || ((pCat === 'mens' || pCat === 'womens') && p.price < 15000);
+        }
         return pCat === filterState.category || p.category === filterState.category;
       });
     }
@@ -297,6 +303,8 @@
     const activeClass = isWishlisted ? 'active' : '';
     const heartIcon = isWishlisted ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
     const ariaPressed = isWishlisted ? 'true' : 'false';
+    const waMsg = encodeURIComponent(`Hi P.K. Watch Co., I saw the ${p.brand} ${p.name} on your website. Is it available at your Ghumar Mandi showroom?`);
+    const waUrl = `https://wa.me/919872530030?text=${waMsg}`;
 
     return `
       <article class="product-card" data-product-id="${p.id}">
@@ -332,9 +340,9 @@
             <span class="product-price">
               ${formattedPrice}
             </span>
-            <a href="product.html?id=${encodeURIComponent(p.id)}" class="product-view-btn">
-              Details
-              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="product-view-btn" aria-label="Enquire about ${p.brand} ${p.name} on WhatsApp">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Enquire
             </a>
           </div>
         </div>
@@ -486,8 +494,43 @@
     const emptyStateEl = document.getElementById('catalog-empty-state');
 
     if (matchCount === 0) {
-      if (gridContainer) gridContainer.innerHTML = '';
-      if (emptyStateEl) emptyStateEl.classList.add('visible');
+      if (filterState.brands.length > 0 && gridContainer) {
+        if (emptyStateEl) emptyStateEl.classList.remove('visible');
+        const allBrands = window.PKProducts ? window.PKProducts.getBrands() : [];
+        const selectedBrandNames = filterState.brands.map(bKey => {
+          const matched = allBrands.find(b => b.name.toLowerCase() === bKey || b.query === bKey);
+          return matched ? matched.name : bKey.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        });
+        const brandLabel = selectedBrandNames.join(', ');
+        const waMsg = encodeURIComponent(`Hi P.K. Watch Co., I am looking for ${brandLabel} watches. Could you share available models and pricing at your Ghumar Mandi showroom?`);
+        const waUrl = `https://wa.me/919872530030?text=${waMsg}`;
+
+        gridContainer.innerHTML = `
+          <div class="pk-brand-inquiry-card" style="grid-column: 1 / -1; padding: 2.5rem 2rem; text-align: center; background: #faf8f5; border: 1px solid rgba(176, 141, 87, 0.38); border-radius: 14px; box-shadow: 0 10px 30px rgba(23, 21, 19, 0.06);">
+            <span style="display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b08d57; margin-bottom: 0.75rem;">
+              <i class="fa-solid fa-gem" aria-hidden="true"></i> Authorised Multi-Brand Showroom
+            </span>
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 1.75rem; color: #171513; margin-bottom: 0.75rem;">
+              Explore ${brandLabel} at Our Showroom
+            </h2>
+            <p style="max-width: 600px; margin: 0 auto 1.5rem; color: #5c564e; line-height: 1.65; font-size: 0.98rem;">
+              We carry authentic ${brandLabel} collections at our Ghumar Mandi store. Live models rotate daily&mdash;message us on WhatsApp for today&rsquo;s in-store stock and pricing.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                Ask ${brandLabel} Stock on WhatsApp
+              </a>
+              <button type="button" class="btn btn-secondary sidebar-clear-all-btn">
+                View All Available Models
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        if (gridContainer) gridContainer.innerHTML = '';
+        if (emptyStateEl) emptyStateEl.classList.add('visible');
+      }
     } else {
       if (emptyStateEl) emptyStateEl.classList.remove('visible');
       if (gridContainer) {

@@ -860,3 +860,245 @@
   }
 }
 
+/* ==========================================================================
+   PHASE 4: BRAND MARQUEE, 2-CLICK GIFT FINDER & PROMO VIDEO SLOT
+   ========================================================================== */
+
+/* 1. Monochrome Luxury Brand Marquee */
+.pk-brand-marquee {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+  margin-bottom: 2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid rgba(176, 141, 87, 0.28);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.28);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.pk-brand-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: pkMarqueeScroll 34s linear infinite;
+}
+
+.pk-brand-marquee:hover .pk-brand-marquee-track {
+  animation-play-state: paused;
+}
+
+.pk-brand-marquee-group {
+  display: flex;
+  align-items: center;
+}
+
+.pk-marquee-wordmark {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3d3832;
+  opacity: 0.86;
+  padding: 0 1.25rem;
+  white-space: nowrap;
+  border-right: 1px solid rgba(176, 141, 87, 0.4);
+}
+
+@keyframes pkMarqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* 2. Interactive 2-Click Gift & Occasion Finder */
+.pk-finder-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.25rem 2rem;
+  background: #faf8f5;
+  border: 1px solid rgba(176, 141, 87, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(23, 21, 19, 0.06);
+}
+
+.pk-finder-steps {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.pk-finder-step-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b6d3f;
+  margin-bottom: 0.65rem;
+}
+
+.pk-finder-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pk-finder-pill {
+  padding: 0.52rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  background: #ffffff;
+  color: #171513;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pk-finder-pill:hover {
+  border-color: #b08d57;
+  background: rgba(176, 141, 87, 0.08);
+}
+
+.pk-finder-pill.active {
+  background: #171513;
+  color: #f5f2eb;
+  border-color: #b08d57;
+}
+
+.pk-finder-result {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(176, 141, 87, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pk-finder-message {
+  flex: 1 1 320px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #2b2723;
+}
+
+/* 3. Showroom Promo Video Slot */
+.pk-promo-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.pk-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  background: #171513;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.pk-promo-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pk-video-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(23, 21, 19, 0.18) 0%, rgba(23, 21, 19, 0.72) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  color: #f5f2eb;
+  transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+.pk-video-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pk-video-play-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(23, 21, 19, 0.82);
+  border: 1.5px solid #d4af6a;
+  color: #d4af6a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  padding-left: 3px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pk-video-overlay:hover .pk-video-play-circle {
+  transform: scale(1.06);
+  background: #171513;
+}
+
+.pk-video-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5f2eb;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+@media (max-width: 900px) {
+  .pk-promo-split {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pk-finder-card {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .pk-finder-result .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-brand-marquee-track {
+    animation: none;
+  }
+
+  .pk-brand-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .pk-video-play-circle,
+  .pk-video-overlay {
+    transition: none;
+  }
+}
+

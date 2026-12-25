@@ -100,7 +100,7 @@
               <span class="wordmark-title">
                 P. K. WATCH CO<span class="wordmark-accent">.</span>
               </span>
-              <span class="wordmark-location">Ludhiana &bull; Punjab</span>
+              <span class="wordmark-location">Ghumar Mandi, Ludhiana &bull; Est. 1950</span>
             </a>
 
             <!-- Desktop Navigation Menu -->
@@ -189,7 +189,7 @@
             <span class="wordmark-title" style="font-size: 1.25rem;">
               P. K. WATCH CO<span class="wordmark-accent">.</span>
             </span>
-            <span class="wordmark-location">Ludhiana</span>
+            <span class="wordmark-location">Ghumar Mandi, Ludhiana</span>
           </a>
           <button 
             type="button" 
@@ -268,9 +268,9 @@
 
         <div class="mobile-nav-footer">
           <div class="mobile-retail-note">
-            <strong>Retail Showroom</strong>
-            Ludhiana, Punjab, India<br>
-            Multi-brand wristwatches &amp; wall clocks.
+            <strong>P. K. WATCH CO. (Est. 1950)</strong>
+                              Opp. Royal Hostel For Boys, Adjoining G K Digital, Ghumar Mandi, Ludhiana &ndash; 141001, Punjab<br>
+            Multi-brand wristwatches &amp; wall clocks. &bull; <a href="tel:+919872530030" style="color: inherit;">+91 98725 30030</a>
           </div>
         </div>
       </nav>
@@ -301,15 +301,15 @@
                 <span class="wordmark-title" style="font-size: 1.35rem;">
                   P. K. WATCH CO<span class="wordmark-accent">.</span>
                 </span>
-                <span class="wordmark-location">Ludhiana &bull; Punjab</span>
+                <span class="wordmark-location">Ghumar Mandi, Ludhiana &bull; Est. 1950</span>
               </a>
               <p class="footer-desc">
-                A physical multi-brand watch retailer in Ludhiana, Punjab. 
-                Curating authentic timepieces across classic, contemporary, and everyday styles.
+                Trusted multi-brand watch &amp; clock showroom in Ghumar Mandi, Ludhiana since 1950. Rated 4.3&#9733; (337+ Google reviews) for authentic timepieces, personal service, and expert watch repairs.
+
               </p>
               <div class="footer-showroom-badge">
                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                <span>Showroom: Ludhiana, Punjab, India</span>
+                <span>Opp. Royal Hostel For Boys, Adjoining G K Digital, Ghumar Mandi, Ludhiana &ndash; 141001</span>
               </div>
             </div>
 
@@ -344,17 +344,17 @@
               <div class="footer-contact-item">
                 <i class="fa-solid fa-store" aria-hidden="true"></i>
                 <div>
-                  <strong>P. K. Watch Co. Showroom</strong><br>
-                  Ludhiana, Punjab, India<br>
-                  <a href="location.html" style="color: var(--color-brand); font-size: var(--text-xs); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;">
-                    View Location &amp; Map <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  <strong>P. K. WATCH CO. (Est. 1950)</strong><br>
+                                    Opp. Royal Hostel For Boys, Adjoining G K Digital, Ghumar Mandi, Ludhiana &ndash; 141001, Punjab<br>
+                  <a href="https://www.google.com/maps/place/P.+K.+WATCH+CO./@30.9035982,75.8279018,17z/data=!3m2!4b1!5s0x391a83b89ea5865f:0x7c6678d7b1f779e7!4m6!3m5!1s0x391a8377c048ac8d:0x1d71db54bf70e217!8m2!3d30.9035982!4d75.8304767!16s%2Fg%2F1tgyv2k6" target="_blank" rel="noopener noreferrer" style="color: var(--color-brand); font-size: var(--text-xs); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;">
+                    Open in Google Maps <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                   </a>
                 </div>
               </div>
               <div class="footer-contact-item">
                 <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                 <div>
-                  Authentic Multi-Brand Retailer &bull; Authorized Showroom Sales
+                  Mon&ndash;Sat: 10:40 AM &ndash; 9:00 PM | Sun: 11:30 AM &ndash; 9:00 PM<br><a href="tel:+919872530030" style="color: inherit; text-decoration: none;">+91 98725 30030</a> &bull; <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20would%20like%20to%20enquire%20about%20a%20watch%20at%20your%20Ghumar%20Mandi%20showroom." target="_blank" rel="noopener noreferrer" style="color: var(--color-brand); text-decoration: none;">WhatsApp Desk</a>
                 </div>
               </div>
             </div>
@@ -370,13 +370,56 @@
                 &copy; <span id="current-year">${currentYear}</span> P. K. WATCH CO. All rights reserved.
               </p>
               <p class="footer-phase-note">
-                Authentic Multi-Brand Retailer &bull; Ludhiana, Punjab
+                Est. 1950 &bull; Ghumar Mandi, Ludhiana &bull; 4.3&#9733; (337+ Google Reviews)
               </p>
             </div>
           </div>
         </div>
       </footer>
     `;
+
+    renderFloatingActions();
+  }
+
+  /**
+   * 3b. Renders Shared Desktop Floating WhatsApp & Mobile Sticky Action Bar
+   * Appends once to document.body across all pages (idempotent).
+   */
+  function renderFloatingActions() {
+    if (typeof document === 'undefined' || !document.body) return;
+    if (document.querySelector('.pk-whatsapp-float') || document.querySelector('.pk-mobile-action-bar')) {
+      return;
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = `
+      <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20have%20an%20enquiry%20from%20your%20website."
+        target="_blank" rel="noopener noreferrer" class="pk-whatsapp-float" aria-label="Chat with P. K. Watch Co. on WhatsApp">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>Ask Stock on WhatsApp</span>
+      </a>
+
+      <nav class="pk-mobile-action-bar" aria-label="Quick Store Actions">
+        <a href="tel:+919872530030">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span>Call</span>
+        </a>
+        <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20am%20interested%20in%20a%20watch%20at%20your%20Ghumar%20Mandi%20showroom."
+          target="_blank" rel="noopener noreferrer" class="pk-wa-tab">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.google.com/maps/place/P.+K.+WATCH+CO./@30.9035982,75.8279018,17z/data=!3m2!4b1!5s0x391a83b89ea5865f:0x7c6678d7b1f779e7!4m6!3m5!1s0x391a8377c048ac8d:0x1d71db54bf70e217!8m2!3d30.9035982!4d75.8304767!16s%2Fg%2F1tgyv2k6"
+          target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>Directions</span>
+        </a>
+      </nav>
+    `;
+
+    while (wrapper.firstElementChild) {
+      document.body.appendChild(wrapper.firstElementChild);
+    }
   }
 
   /**
@@ -483,6 +526,7 @@
     renderAnnouncement: renderAnnouncement,
     renderHeader: renderHeader,
     renderFooter: renderFooter,
+    renderFloatingActions: renderFloatingActions,
     updateHeaderCounts: updateHeaderCounts,
     showToast: showToast,
     showNotification: showToast

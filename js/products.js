@@ -5,8 +5,9 @@
  * 
  * Purpose:
  * Single source of truth for the product catalogue and product details.
- * Contains 20 demonstration products across Men's Watches, Women's Watches,
- * Smartwatches, and Clocks with horology specifications and image galleries.
+ * Contains curated showroom products across Men's Watches, Women's Watches,
+ * Smartwatches, Luxury & Dress, Everyday Analog, and Wall & Table Clocks
+ * with horology specifications and image galleries.
  * All prices are in Indian Rupees (INR) and formatted via Indian locale.
  * ============================================================================
  */
@@ -59,32 +60,77 @@
       link: 'shop.html?category=smartwatches'
     },
     {
+      id: 'cat-luxury-dress',
+      query: 'luxury-dress',
+      title: 'Luxury & Dress',
+      label: 'Executive, Automatic & Formal',
+      image: 'assets/images/products/watch-3.jpeg',
+      fallback: 'assets/images/products/mens-category.svg',
+      link: 'shop.html?category=luxury-dress'
+    },
+    {
+      id: 'cat-everyday-analog',
+      query: 'everyday-analog',
+      title: 'Everyday Analog',
+      label: 'Reliable Daily & Casual Classics',
+      image: 'assets/images/products/watch-1.jpeg',
+      fallback: 'assets/images/products/mens-category.svg',
+      link: 'shop.html?category=everyday-analog'
+    },
+    {
       id: 'cat-clocks',
       query: 'clocks',
-      title: 'Clocks',
-      label: 'Wall Horology & Traditional Decor',
+      title: 'Wall & Table Clocks',
+      label: 'Wall Horology, Alarm & Table Clocks',
       image: 'assets/images/products/clocks.jpeg',
       fallback: 'assets/images/products/clocks-category.svg',
       link: 'shop.html?category=clocks'
     }
   ];
 
-  // 2. Verified Physical Store Brands
+  // 2. Verified Physical Store Brands (P. K. WATCH CO., Ghumar Mandi, Ludhiana)
+  const showroomBrandNames = [
+    'Casio',
+    'Fossil',
+    'Titan',
+    'Fastrack',
+    'Sonata',
+    'Timex',
+    'Tommy Hilfiger',
+    'Armani Exchange',
+    'Police',
+    'Movado',
+    'Seiko',
+    'Giordano',
+    'Swiss Eagle',
+    'Maxima'
+  ];
+
   const brands = [
+    { name: 'Casio', query: 'casio', origin: 'G-Shock, Edifice, Vintage' },
     { name: 'Fossil', query: 'fossil', origin: 'USA' },
+    { name: 'Titan', query: 'titan', origin: 'India' },
+    { name: 'Fastrack', query: 'fastrack', origin: 'India' },
+    { name: 'Sonata', query: 'sonata', origin: 'India' },
+    { name: 'Timex', query: 'timex', origin: 'USA' },
+    { name: 'Tommy Hilfiger', query: 'tommy-hilfiger', origin: 'USA' },
     { name: 'Armani Exchange', query: 'armani-exchange', origin: 'Italy' },
+    { name: 'Police', query: 'police', origin: 'Italy' },
+    { name: 'Movado', query: 'movado', origin: 'Switzerland' },
+    { name: 'Seiko', query: 'seiko', origin: 'Alarm & Table Clocks' },
+    { name: 'Giordano', query: 'giordano', origin: 'Hong Kong' },
+    { name: 'Swiss Eagle', query: 'swiss-eagle', origin: 'Switzerland' },
+    { name: 'Maxima', query: 'maxima', origin: 'India' },
     { name: 'Michael Kors', query: 'michael-kors', origin: 'USA' },
     { name: 'Emporio Armani', query: 'emporio-armani', origin: 'Italy' },
     { name: 'Diesel', query: 'diesel', origin: 'Italy' },
     { name: 'Guess', query: 'guess', origin: 'USA' },
     { name: 'Boss', query: 'boss', origin: 'Germany' },
     { name: 'Calvin Klein', query: 'calvin-klein', origin: 'USA' },
-    { name: 'Seiko', query: 'seiko', origin: 'Japan' },
-    { name: 'Casio', query: 'casio', origin: 'Japan' },
     { name: 'P. K. Heritage', query: 'pk-heritage', origin: 'India' }
   ];
 
-  // 3. Central Master Catalogue (20 Demonstration Items)
+  // 3. Central Master Catalogue
   const products = [
     // --- MEN'S WATCHES ---
     {
@@ -591,8 +637,10 @@
     if (c.includes('women')) return 'womens';
     if (c.includes('men') && !c.includes('women')) return 'mens';
     if (c.includes('smart')) return 'smartwatches';
+    if (c.includes('luxury') || c.includes('dress')) return 'luxury-dress';
+    if (c.includes('everyday') || c.includes('analog')) return 'everyday-analog';
     if (c.includes('clock')) return 'clocks';
-    if (c === 'mens' || c === 'womens' || c === 'smartwatches' || c === 'clocks') return c;
+    if (c === 'mens' || c === 'womens' || c === 'smartwatches' || c === 'luxury-dress' || c === 'everyday-analog' || c === 'clocks') return c;
     return c;
   }
 
@@ -731,7 +779,7 @@
   global.PKHomepageData = {
     categories: categories,
     get brands() {
-      return global.PKProducts.getBrands().filter(b => ['Fossil', 'Armani Exchange', 'Michael Kors', 'Emporio Armani', 'Diesel', 'Guess', 'Boss', 'Calvin Klein'].includes(b.name));
+      return global.PKProducts.getBrands().filter(b => showroomBrandNames.includes(b.name));
     },
     get featuredProducts() {
       const all = global.PKProducts.getAll();

@@ -184,3 +184,220 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   5. UNIFIED PRODUCT CARD MEDIA, FILTER TABS, MAPS & FLOATING ACTIONS
+   -------------------------------------------------------------------------- */
+.product-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: #FAF8F5;
+  overflow: hidden;
+}
+
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pk-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-padding-right: 1rem;
+  padding: 0.25rem 1rem 0.5rem 0;
+  margin-bottom: 1.75rem;
+}
+
+.pk-filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pk-filter-pill {
+  flex: 0 0 auto;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(176, 141, 87, 0.45);
+  background: transparent;
+  color: #171513;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pk-filter-pill:hover {
+  border-color: #b08d57;
+  background: rgba(176, 141, 87, 0.08);
+}
+
+.pk-filter-pill.active {
+  background: #171513;
+  color: #f5f2eb;
+  border-color: #b08d57;
+}
+
+#featured-products-container {
+  transition: opacity 0.16s ease;
+}
+
+#featured-products-container.pk-grid-fading {
+  opacity: 0.35;
+}
+
+.pk-map-embed-wrap {
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #171513;
+  box-shadow: 0 8px 24px rgba(23, 21, 19, 0.08);
+}
+
+.pk-map-iframe {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 0;
+  filter: grayscale(25%) contrast(1.04);
+  transition: filter 0.3s ease;
+}
+
+.pk-map-iframe:hover,
+.pk-map-iframe:focus {
+  filter: grayscale(0%) contrast(1);
+}
+
+/* Desktop Floating WhatsApp Button */
+.pk-whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 990;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.15rem;
+  background: #1f1d1a;
+  color: #ffffff;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pk-whatsapp-float i {
+  color: #25d366;
+  font-size: 1.2rem;
+}
+
+.pk-whatsapp-float:hover {
+  transform: translateY(-2px);
+  background: #2b2723;
+}
+
+/* Mobile Sticky Action Bar */
+.pk-mobile-action-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pk-whatsapp-float {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 72px;
+  }
+
+  .pk-mobile-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #171513;
+    border-top: 1px solid rgba(176, 141, 87, 0.45);
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .pk-mobile-action-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 6px;
+    color: #f5f2eb;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .pk-mobile-action-bar a:last-child {
+    border-right: none;
+  }
+
+  .pk-mobile-action-bar a i {
+    font-size: 1rem;
+    color: #d4af6a;
+  }
+
+  .pk-mobile-action-bar a.pk-wa-tab i {
+    color: #25d366;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. 390px MOBILE VIEWPORT HARDENING (<= 420px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 420px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .hero-editorial-title {
+    font-size: 2rem;
+    line-height: 1.18;
+  }
+
+  .hero-editorial-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-editorial-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pk-map-embed-wrap,
+  .pk-map-iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .pk-brand-inquiry-card {
+    padding: 1.75rem 1.15rem !important;
+  }
+
+  .pk-voices-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+

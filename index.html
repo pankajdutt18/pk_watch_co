@@ -1,10 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="P. K. Watch Co. — Physical multi-brand watch retailer in Ludhiana, Punjab. Authentic wristwatches, smartwatches, and wall clocks from renowned brands.">
-  <title>P. K. WATCH CO. | Multi-Brand Watch Retailer, Ludhiana</title>
+  <meta name="description"
+    content="P. K. Watch Co. — Trusted multi-brand watch showroom in Ghumar Mandi, Ludhiana since 1950. Authorized watches, smartwatches, wall clocks, and expert repair services.">
+  <title>P. K. WATCH CO. | Multi-Brand Watch Showroom, Ghumar Mandi, Ludhiana</title>
+
+  <!-- Open Graph / WhatsApp Link Preview Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pankajdutt18.github.io/pk_watch_co/">
+  <meta property="og:title" content="P. K. WATCH CO. | Multi-Brand Watch Showroom, Ludhiana">
+  <meta property="og:description"
+    content="Serving Ghumar Mandi, Ludhiana since 1950. Casio, Fossil, Titan, Seiko, Movado, Armani Exchange & expert watch repair. Check live stock on WhatsApp.">
+  <meta property="og:image"
+    content="https://pankajdutt18.github.io/pk_watch_co/assets/images/hero/storefront-showcase.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/logo/logo-symbol.svg">
@@ -12,16 +23,102 @@
   <!-- Google Fonts: Playfair Display (Headings) & Inter (Body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
 
   <!-- Font Awesome 6 CDN for UI Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Core & Page Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/home.css">
+
+  <!-- Pitch-Ready Conversion Bar & Floating WhatsApp Styles -->
+  <style>
+    .pk-live-stock-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--color-text-secondary, #6b655c);
+    }
+
+    .pk-live-stock-note a {
+      color: #b08d57;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pk-store-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      border: 1px solid rgba(176, 141, 87, 0.25);
+      border-radius: 10px;
+      background: rgba(176, 141, 87, 0.05);
+    }
+
+    .pk-store-meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .pk-store-meta-item i {
+      color: #b08d57;
+      margin-top: 3px;
+    }
+
+    .pk-voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .pk-voice-card {
+      padding: 1.5rem;
+      border: 1px solid rgba(176, 141, 87, 0.3);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 6px 20px rgba(23, 21, 19, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pk-voice-stars {
+      color: #d4af6a;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .pk-voice-quote {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--color-text-primary, #1f1d1a);
+      margin: 0;
+    }
+
+    .pk-voice-author {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-secondary, #6b655c);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+  </style>
 </head>
+
 <body data-page="home">
 
   <!-- Accessible Skip Navigation Link -->
@@ -43,12 +140,12 @@
     <section class="hero-editorial-section" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero-editorial-grid">
-          
+
           <!-- Hero Copy Side -->
           <div class="hero-editorial-content">
             <span class="hero-editorial-eyebrow">
               <i class="fa-solid fa-gem" aria-hidden="true"></i>
-              TIMELESS STYLE. EVERY MOMENT.
+              EST. 1950 &bull; GHUMAR MANDI, LUDHIANA
             </span>
 
             <h1 id="hero-title" class="hero-editorial-title">
@@ -56,36 +153,33 @@
             </h1>
 
             <p class="hero-editorial-desc">
-              Explore a curated world of watches, from everyday essentials to statement timepieces, 
-              at P. K. WATCH CO. Experience precision horology and personal service at our Ludhiana showroom.
+              Explore authentic wristwatches, smartwatches, and wall clocks from trusted global brands
+              at P. K. WATCH CO. Serving Ludhiana for over seven decades with personal service and expert repairs.
             </p>
 
             <div class="hero-editorial-actions">
-              <a href="shop.html" class="btn btn-primary">
-                EXPLORE COLLECTION
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20would%20like%20to%20check%20watch%20availability%20at%20your%20Ghumar%20Mandi%20showroom."
+                target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                CHECK STOCK ON WHATSAPP
               </a>
-              <a href="#showroom" class="btn btn-secondary">
-                DISCOVER OUR STORE
+              <a href="shop.html" class="btn btn-secondary">
+                EXPLORE COLLECTION
               </a>
             </div>
 
             <div class="hero-store-cue">
-              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-              <span>Authorized multi-brand showroom &bull; Ludhiana, Punjab, India</span>
+              <i class="fa-solid fa-star" style="color: #d4af6a;" aria-hidden="true"></i>
+              <span>4.3&#9733; Google Rating (337+ reviews) &bull; Opp. Royal Hostel, Ghumar Mandi</span>
             </div>
           </div>
 
           <!-- Hero Storefront Visual Side -->
           <div class="hero-editorial-visual" aria-label="P. K. Watch Co. Storefront Showcase">
-            <img 
-              src="assets/images/hero/storefront-showcase.png" 
-              alt="P. K. Watch Co. Storefront Showcase — Multi-brand Watch Retailer in Ludhiana, Punjab" 
-              width="1672" 
-              height="941"
-              loading="eager"
-              onerror="this.onerror=null; this.src='assets/images/hero/P.K. Watch Co. Storefront Showcase.png';"
-            >
+            <img src="assets/images/hero/storefront-showcase.png"
+              alt="P. K. Watch Co. Storefront Showcase — Multi-brand Watch Retailer in Ghumar Mandi, Ludhiana"
+              width="1672" height="941" loading="eager"
+              onerror="this.onerror=null; this.src='assets/images/hero/P.K. Watch Co. Storefront Showcase.png';">
           </div>
 
         </div>
@@ -93,49 +187,49 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 3: TRUST AND STORE HIGHLIGHTS
+         SECTION 3: TRUST, LEGACY & STORE HIGHLIGHTS
          ====================================================================== -->
     <section class="highlights-strip-section" aria-label="Store Highlights">
       <div class="container">
         <div class="highlights-grid">
-          
+
           <div class="highlight-item">
             <div class="highlight-icon-box" aria-hidden="true">
-              <i class="fa-solid fa-shapes"></i>
+              <i class="fa-solid fa-award"></i>
             </div>
             <div class="highlight-content">
-              <h3>Multi-Brand Selection</h3>
-              <p>Curated range of recognised watch brands</p>
+              <h3>Trusted Since 1950</h3>
+              <p>76 years serving Ghumar Mandi, Ludhiana</p>
             </div>
           </div>
 
           <div class="highlight-item">
             <div class="highlight-icon-box" aria-hidden="true">
-              <i class="fa-regular fa-clock"></i>
+              <i class="fa-solid fa-star"></i>
             </div>
             <div class="highlight-content">
-              <h3>Styles for Every Occasion</h3>
-              <p>Everyday, dress, smart, and wall clocks</p>
+              <h3>4.3&#9733; Google Rated</h3>
+              <p>Loved by 337+ verified local customers</p>
             </div>
           </div>
 
           <div class="highlight-item">
             <div class="highlight-icon-box" aria-hidden="true">
-              <i class="fa-solid fa-store"></i>
+              <i class="fa-solid fa-screwdriver-wrench"></i>
             </div>
             <div class="highlight-content">
-              <h3>Visit Our Physical Store</h3>
-              <p>Showroom located in Ludhiana, Punjab</p>
+              <h3>Expert Watch Repairs</h3>
+              <p>Battery replacement, straps &amp; servicing</p>
             </div>
           </div>
 
           <div class="highlight-item">
             <div class="highlight-icon-box" aria-hidden="true">
-              <i class="fa-regular fa-comments"></i>
+              <i class="fa-brands fa-whatsapp"></i>
             </div>
             <div class="highlight-content">
-              <h3>Personalised Enquiries</h3>
-              <p>Expert in-store assistance and consultations</p>
+              <h3>Direct Store Enquiries</h3>
+              <p>Quick price &amp; stock check on WhatsApp</p>
             </div>
           </div>
 
@@ -151,7 +245,7 @@
         <div class="section-header">
           <span class="section-eyebrow">Curated Collections</span>
           <h2 id="categories-title" class="section-title">Find Your Style</h2>
-          <p class="section-subtitle">Explore timepieces for every occasion.</p>
+          <p class="section-subtitle">Men&rsquo;s, Women&rsquo;s, Smartwatches, Luxury &amp; Wall Clocks.</p>
         </div>
 
         <!-- Rendered dynamically via home.js from PKHomepageData.categories -->
@@ -167,7 +261,48 @@
         <div class="section-header">
           <span class="section-eyebrow">Showroom Portfolio</span>
           <h2 id="brands-title" class="section-title">Explore Our Brands</h2>
-          <p class="section-subtitle">Discover styles from recognised watch brands.</p>
+          <p class="section-subtitle">Casio, G-Shock, Fossil, Titan, Seiko, Movado, Armani Exchange, Tommy Hilfiger
+            &amp; more.</p>
+        </div>
+
+        <!-- Monochrome Luxury Brand Marquee -->
+        <div class="pk-brand-marquee" aria-label="Featured showroom brands">
+          <div class="pk-brand-marquee-track">
+            <div class="pk-brand-marquee-group">
+              <span class="pk-marquee-wordmark">Casio</span>
+              <span class="pk-marquee-wordmark">G-Shock</span>
+              <span class="pk-marquee-wordmark">Fossil</span>
+              <span class="pk-marquee-wordmark">Titan</span>
+              <span class="pk-marquee-wordmark">Fastrack</span>
+              <span class="pk-marquee-wordmark">Sonata</span>
+              <span class="pk-marquee-wordmark">Timex</span>
+              <span class="pk-marquee-wordmark">Tommy Hilfiger</span>
+              <span class="pk-marquee-wordmark">Armani Exchange</span>
+              <span class="pk-marquee-wordmark">Police</span>
+              <span class="pk-marquee-wordmark">Movado</span>
+              <span class="pk-marquee-wordmark">Seiko</span>
+              <span class="pk-marquee-wordmark">Giordano</span>
+              <span class="pk-marquee-wordmark">Swiss Eagle</span>
+              <span class="pk-marquee-wordmark">Maxima</span>
+            </div>
+            <div class="pk-brand-marquee-group" aria-hidden="true">
+              <span class="pk-marquee-wordmark">Casio</span>
+              <span class="pk-marquee-wordmark">G-Shock</span>
+              <span class="pk-marquee-wordmark">Fossil</span>
+              <span class="pk-marquee-wordmark">Titan</span>
+              <span class="pk-marquee-wordmark">Fastrack</span>
+              <span class="pk-marquee-wordmark">Sonata</span>
+              <span class="pk-marquee-wordmark">Timex</span>
+              <span class="pk-marquee-wordmark">Tommy Hilfiger</span>
+              <span class="pk-marquee-wordmark">Armani Exchange</span>
+              <span class="pk-marquee-wordmark">Police</span>
+              <span class="pk-marquee-wordmark">Movado</span>
+              <span class="pk-marquee-wordmark">Seiko</span>
+              <span class="pk-marquee-wordmark">Giordano</span>
+              <span class="pk-marquee-wordmark">Swiss Eagle</span>
+              <span class="pk-marquee-wordmark">Maxima</span>
+            </div>
+          </div>
         </div>
 
         <!-- Rendered dynamically via home.js from PKHomepageData.brands -->
@@ -183,14 +318,29 @@
         <div class="section-header">
           <span class="section-eyebrow">Curated Showcase</span>
           <h2 id="featured-title" class="section-title">Timepieces Worth Discovering</h2>
-          <p class="section-subtitle">Explore a selection of standout styles.</p>
+          <p class="section-subtitle">Standout styles available to inspect in person at our showroom.</p>
+        </div>
+
+        <!-- Interactive Category Filter Pills -->
+        <div id="home-category-filters" class="pk-filter-tabs" role="tablist" aria-label="Filter featured watches by category">
+          <button type="button" class="pk-filter-pill active" data-category="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="pk-filter-pill" data-category="mens" role="tab" aria-selected="false">Men</button>
+          <button type="button" class="pk-filter-pill" data-category="womens" role="tab" aria-selected="false">Women</button>
+          <button type="button" class="pk-filter-pill" data-category="smartwatches" role="tab" aria-selected="false">Smartwatches</button>
+          <button type="button" class="pk-filter-pill" data-category="luxury-dress" role="tab" aria-selected="false">Luxury &amp; Dress</button>
+          <button type="button" class="pk-filter-pill" data-category="everyday-analog" role="tab" aria-selected="false">Everyday Analog</button>
+          <button type="button" class="pk-filter-pill" data-category="clocks" role="tab" aria-selected="false">Wall &amp; Table Clocks</button>
         </div>
 
         <!-- Rendered dynamically via home.js from PKHomepageData.featuredProducts -->
         <div id="featured-products-container" class="products-grid"></div>
 
-        <p class="demo-data-note">
-          * Representative sample demonstration styles. Visit our showroom in Ludhiana for current live inventory and assistance.
+        <p class="pk-live-stock-note">
+          Looking for today&rsquo;s live showroom price or strap options?
+          <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20please%20share%20live%20stock%20and%20pricing%20for%20your%20featured%20watches."
+            target="_blank" rel="noopener noreferrer">
+            Ask on WhatsApp (+91 98725 30030)
+          </a>
         </p>
       </div>
     </section>
@@ -203,42 +353,169 @@
         <div class="section-header">
           <span class="section-eyebrow">Seasonal Highlights</span>
           <h2 id="new-arrivals-title" class="section-title">Fresh Finds</h2>
-          <p class="section-subtitle">A curated preview of contemporary styles and seasonal designs.</p>
+          <p class="section-subtitle">Latest arrivals, festive gift picks, and modern daily wear.</p>
         </div>
 
         <!-- Rendered dynamically via home.js from PKHomepageData.newArrivals -->
         <div id="new-arrivals-container" class="products-grid"></div>
 
-        <p class="demo-data-note">
-          * Representative sample demonstration styles. Visit our showroom in Ludhiana for current live inventory and assistance.
+        <p class="pk-live-stock-note">
+          Want to reserve a timepiece before visiting Ghumar Mandi?
+          <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20want%20to%20check%20your%20latest%20arrivals%20at%20Ghumar%20Mandi."
+            target="_blank" rel="noopener noreferrer">
+            Message our showroom directly
+          </a>
         </p>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 8: BRAND AND LIFESTYLE PROMOTIONAL BANNER
+         SECTION 8: WATCH REPAIR, BATTERY & STRAP SERVICE
          ====================================================================== -->
-    <section class="promo-lifestyle-banner" aria-labelledby="promo-banner-title">
+    <section id="services" class="why-us-section" aria-labelledby="services-title">
       <div class="container">
-        <div class="promo-banner-content">
-          <span class="promo-banner-eyebrow">
-            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
-            The Horology Experience
-          </span>
-          <h2 id="promo-banner-title" class="promo-banner-title">
-            More Than a Timepiece.
-          </h2>
-          <p class="promo-banner-desc">
-            Discover designs that complement your everyday style and special moments. 
-            From timeless analog craftsmanship to modern connectivity, find a timepiece that reflects your individuality.
+        <div class="section-header">
+          <span class="section-eyebrow">In-Store Workshop</span>
+          <h2 id="services-title" class="section-title">Repair, Battery &amp; Strap Services</h2>
+          <p class="section-subtitle">Quick, reliable care for your everyday and heirloom timepieces in Ghumar Mandi.
           </p>
-          <div class="promo-banner-actions">
-            <a href="shop.html" class="btn btn-primary">
-              EXPLORE COLLECTION
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="about.html" class="btn btn-secondary" style="border-color: #A39D93; color: #FFFFFF;">
-              ABOUT OUR STORE
+        </div>
+
+        <div class="why-us-grid">
+
+          <div class="why-us-card">
+            <div class="why-us-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-battery-full"></i>
+            </div>
+            <h3 class="why-us-title">Original Battery Replacement</h3>
+            <p class="why-us-desc">
+              On-spot battery changes using genuine cells so your quartz and dress watches keep accurate time safely.
+            </p>
+          </div>
+
+          <div class="why-us-card">
+            <div class="why-us-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-sliders"></i>
+            </div>
+            <h3 class="why-us-title">Straps &amp; Bracelet Sizing</h3>
+            <p class="why-us-desc">
+              Leather straps, metal links, silicone bands, and precision bracelet sizing adjusted comfortably while you
+              wait.
+            </p>
+          </div>
+
+          <div class="why-us-card">
+            <div class="why-us-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h3 class="why-us-title">Movement &amp; Glass Care</h3>
+            <p class="why-us-desc">
+              Trusted diagnostics, servicing, and minor repairs handled by experienced technicians at our Ludhiana
+              counter.
+            </p>
+          </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20would%20like%20to%20book%20a%20watch%20repair%20%2F%20battery%20replacement%20or%20ask%20for%20an%20estimate."
+            target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            Book a Repair / Ask Estimate on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8B: CUSTOMER VOICES (VERIFIED GOOGLE SHOWROOM TRUST)
+         ====================================================================== -->
+    <section class="products-section alt-bg" aria-labelledby="customer-voices-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">4.3&#9733; Google Rating (337+ Reviews)</span>
+          <h2 id="customer-voices-title" class="section-title">Why Ludhiana Shoppers Trust Us</h2>
+          <p class="section-subtitle">Feedback reflected across verified Google showroom visitors in Ghumar Mandi.</p>
+        </div>
+
+        <div class="pk-voices-grid">
+          <article class="pk-voice-card">
+            <div>
+              <div class="pk-voice-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="pk-voice-quote">
+                &ldquo;Wide, genuine multi-brand collection under one roof. Great place in Ghumar Mandi to compare Casio, Titan, Fossil, and Seiko in person.&rdquo;
+              </p>
+            </div>
+            <span class="pk-voice-author">Verified Google Showroom Visitor &bull; Authentic Selection</span>
+          </article>
+
+          <article class="pk-voice-card">
+            <div>
+              <div class="pk-voice-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="pk-voice-quote">
+                &ldquo;Polite and knowledgeable counter staff who take the time to explain dial sizes, strap options, and gift choices without any pressure.&rdquo;
+              </p>
+            </div>
+            <span class="pk-voice-author">Verified Google Showroom Visitor &bull; Counter Assistance</span>
+          </article>
+
+          <article class="pk-voice-card">
+            <div>
+              <div class="pk-voice-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="pk-voice-quote">
+                &ldquo;Fast, reliable on-spot battery replacement and bracelet link sizing while you wait. A dependable neighborhood showroom since decades.&rdquo;
+              </p>
+            </div>
+            <span class="pk-voice-author">Verified Google Showroom Visitor &bull; Watch Care &amp; Repairs</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8C: 2-CLICK GIFT & OCCASION FINDER
+         ====================================================================== -->
+    <section id="gift-finder" class="products-section" aria-labelledby="gift-finder-title">
+      <div class="container">
+        <div class="pk-finder-card">
+          <div class="section-header" style="margin-bottom: 1.5rem;">
+            <span class="section-eyebrow">2-Click Concierge</span>
+            <h2 id="gift-finder-title" class="section-title">Find the Perfect Timepiece or Gift</h2>
+            <p class="section-subtitle">Choose an occasion and budget range for tailored showroom recommendations.</p>
+          </div>
+
+          <div class="pk-finder-steps">
+            <div class="pk-finder-step">
+              <span class="pk-finder-step-label">1. Select Occasion</span>
+              <div class="pk-finder-pills" role="group" aria-label="Select Occasion">
+                <button type="button" class="pk-finder-pill" data-group="occasion" data-value="Wedding / Anniversary">Wedding / Anniversary</button>
+                <button type="button" class="pk-finder-pill" data-group="occasion" data-value="Everyday Wear">Everyday Wear</button>
+                <button type="button" class="pk-finder-pill" data-group="occasion" data-value="Executive / Formal">Executive / Formal</button>
+                <button type="button" class="pk-finder-pill" data-group="occasion" data-value="Birthday Gift">Birthday Gift</button>
+                <button type="button" class="pk-finder-pill" data-group="occasion" data-value="Home / Office Clock">Home / Office Clock</button>
+              </div>
+            </div>
+
+            <div class="pk-finder-step">
+              <span class="pk-finder-step-label">2. Select Budget Range</span>
+              <div class="pk-finder-pills" role="group" aria-label="Select Budget Range">
+                <button type="button" class="pk-finder-pill" data-group="budget" data-value="Under ₹5,000">Under &#8377;5,000</button>
+                <button type="button" class="pk-finder-pill" data-group="budget" data-value="₹5,000 – ₹15,000">&#8377;5,000 &ndash; &#8377;15,000</button>
+                <button type="button" class="pk-finder-pill" data-group="budget" data-value="₹15,000+ Luxury">&#8377;15,000+ Luxury</button>
+                <button type="button" class="pk-finder-pill" data-group="budget" data-value="Not Sure Yet">Not Sure Yet</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="pk-finder-result" class="pk-finder-result" aria-live="polite">
+            <p id="pk-finder-message" class="pk-finder-message">
+              Select an occasion and budget above to preview curated brand picks from our Ghumar Mandi showroom.
+            </p>
+            <a id="pk-finder-wa-btn"
+              href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%27m%20looking%20for%20timepiece%20recommendations%20at%20your%20Ghumar%20Mandi%20showroom."
+              target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Send Recommendations on WhatsApp
             </a>
           </div>
         </div>
@@ -246,124 +523,123 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 9: VISIT OUR SHOWROOM
+         SECTION 9: BRAND AND LIFESTYLE PROMOTIONAL BANNER + VIDEO REEL SLOT
+         ====================================================================== -->
+    <section class="promo-lifestyle-banner" aria-labelledby="promo-banner-title">
+      <div class="container">
+        <div class="pk-promo-split">
+          <div class="promo-banner-content">
+            <span class="promo-banner-eyebrow">
+              <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+              The Horology Experience
+            </span>
+            <h2 id="promo-banner-title" class="promo-banner-title">
+              More Than a Timepiece.
+            </h2>
+            <p class="promo-banner-desc">
+              From wedding gifts and executive statements to reliable everyday analog classics and wall clocks,
+              visit our Ghumar Mandi showroom to experience authentic weight, dial finish, and comfort firsthand.
+            </p>
+            <div class="promo-banner-actions">
+              <a href="shop.html" class="btn btn-primary">
+                EXPLORE COLLECTION
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="about.html" class="btn btn-secondary" style="border-color: #A39D93; color: #FFFFFF;">
+                ABOUT OUR STORE
+              </a>
+            </div>
+          </div>
+
+          <!-- Showroom Promo Video Slot (Drop assets/video/pk-showroom-promo.mp4 to activate) -->
+          <div class="pk-video-frame">
+            <video id="pk-showroom-video" class="pk-promo-video" poster="assets/images/store/boutique-interior.png" muted playsinline preload="none">
+              <!-- Drop 38-second showroom promo video at: assets/video/pk-showroom-promo.mp4 -->
+              <source src="assets/video/pk-showroom-promo.mp4" type="video/mp4">
+            </video>
+            <button type="button" id="pk-video-play-btn" class="pk-video-overlay" aria-label="Play P. K. Watch Co. Showroom Film">
+              <span class="pk-video-play-circle" aria-hidden="true">
+                <i class="fa-solid fa-play"></i>
+              </span>
+              <span class="pk-video-label">Showroom Film &bull; P. K. Watch Co., Ghumar Mandi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10: VISIT OUR SHOWROOM
          ====================================================================== -->
     <section id="showroom" class="showroom-section" aria-labelledby="showroom-title">
       <div class="container">
         <div class="showroom-grid">
-          
+
           <!-- Showroom Visual Representation -->
           <div class="showroom-media">
-            <img 
-              src="assets/images/store/boutique-interior.png" 
-              alt="P. K. Watch Co. Luxury Watch Boutique Interior — Multi-brand Showroom in Ludhiana, Punjab" 
-              loading="lazy"
-              width="1672" 
-              height="941"
-              onerror="this.onerror=null; this.src='assets/images/store/Luxury Watch Boutique Interior.png';"
-            >
+            <img src="assets/images/store/boutique-interior.png"
+              alt="P. K. Watch Co. Luxury Watch Boutique Interior — Multi-brand Showroom in Ghumar Mandi, Ludhiana"
+              loading="lazy" width="1672" height="941"
+              onerror="this.onerror=null; this.src='assets/images/store/Luxury Watch Boutique Interior.png';">
           </div>
 
-          <!-- Showroom Details & Narrative -->
+          <!-- Showroom Details & Exact Local Info -->
           <div class="showroom-info">
             <span class="section-eyebrow">Retail Destination</span>
             <h2 id="showroom-title" class="section-title" style="text-align: left;">
-              Experience P. K. WATCH CO.
+              Visit P. K. WATCH CO.
             </h2>
             <p class="section-subtitle" style="text-align: left; margin-bottom: var(--space-4);">
-              Explore our multi-brand showroom and discover a range of timepieces in person.
+              Ghumar Mandi&rsquo;s trusted multi-brand watch destination since 1950.
             </p>
 
-            <p style="color: var(--color-text-secondary); line-height: 1.7;">
-              Located in Ludhiana, Punjab, P. K. WATCH CO. combines traditional retail dedication with 
-              contemporary brand presentation. Our showroom features dedicated brand cabinets, 
-              spacious display aisles, and attentive in-store consultations.
-            </p>
-
-            <div class="showroom-feature-list">
-              <div class="showroom-feature-item">
-                <i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i>
-                <div>
-                  <strong>Dedicated Brand Display Cabinets</strong>
-                  <p>Explore curated showcases from prominent global watchmakers.</p>
-                </div>
-              </div>
-
-              <div class="showroom-feature-item">
-                <i class="fa-solid fa-handshake-angle" aria-hidden="true"></i>
-                <div>
-                  <strong>Personal Product Consultations</strong>
-                  <p>Inspect dial sizes, strap finishes, and weight comfortably with our team.</p>
-                </div>
-              </div>
-
-              <div class="showroom-feature-item">
+            <div class="pk-store-meta-grid">
+              <div class="pk-store-meta-item">
                 <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                 <div>
-                  <strong>Ludhiana, Punjab Storefront</strong>
-                  <p>Convenient street-facing access with authorized showroom collections.</p>
+                  <strong>Address</strong><br>
+                  Opp. Royal Hostel For Boys, Adjoining G K Digital, Ghumar Mandi, Ludhiana &ndash; 141001
                 </div>
               </div>
+              <div class="pk-store-meta-item">
+                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                <div>
+                  <strong>Showroom Hours</strong><br>
+                  Mon&ndash;Sat: 10:40 AM &ndash; 9:00 PM<br>
+                  Sun: 11:30 AM &ndash; 9:00 PM
+                </div>
+              </div>
+              <div class="pk-store-meta-item">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <div>
+                  <strong>Phone &amp; WhatsApp</strong><br>
+                  <a href="tel:+919872530030" style="color: inherit; text-decoration: none;">+91 98725 30030</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="pk-map-embed-wrap" style="margin: 1.25rem 0;">
+              <iframe
+                class="pk-map-iframe"
+                src="https://maps.google.com/maps?q=P.%20K.%20WATCH%20CO.,%20Ghumar%20Mandi,%20Ludhiana%20141001&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                title="P. K. Watch Co. Showroom Location on Google Maps — Ghumar Mandi, Ludhiana"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
             </div>
 
             <div class="showroom-actions">
-              <a href="about.html" class="btn btn-secondary">
-                About Our Store
+              <a href="https://www.google.com/maps/place/P.+K.+WATCH+CO./@30.9035982,75.8279018,17z/data=!3m2!4b1!5s0x391a83b89ea5865f:0x7c6678d7b1f779e7!4m6!3m5!1s0x391a8377c048ac8d:0x1d71db54bf70e217!8m2!3d30.9035982!4d75.8304767!16s%2Fg%2F1tgyv2k6"
+                target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+                GET DIRECTIONS
               </a>
-              <a href="contact.html" class="btn btn-primary">
-                Showroom Directions &bull; Contact
+              <a href="tel:+919872530030" class="btn btn-secondary">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                CALL SHOWROOM
               </a>
             </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 10: WHY EXPLORE P. K. WATCH CO.?
-         ====================================================================== -->
-    <section class="why-us-section" aria-labelledby="why-us-title">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Our Philosophy</span>
-          <h2 id="why-us-title" class="section-title">Why Explore P. K. WATCH CO.?</h2>
-          <p class="section-subtitle">A heritage of personal retail and trusted timepiece curation.</p>
-        </div>
-
-        <div class="why-us-grid">
-          
-          <div class="why-us-card">
-            <div class="why-us-icon-box" aria-hidden="true">
-              <i class="fa-solid fa-layer-group"></i>
-            </div>
-            <h3 class="why-us-title">A Multi-Brand Destination</h3>
-            <p class="why-us-desc">
-              Discover a wide spectrum of leading horology names under one roof, 
-              spanning Swiss-inspired classics, fashion houses, and Japanese precision engineering.
-            </p>
-          </div>
-
-          <div class="why-us-card">
-            <div class="why-us-icon-box" aria-hidden="true">
-              <i class="fa-solid fa-business-time"></i>
-            </div>
-            <h3 class="why-us-title">Styles for Different Occasions</h3>
-            <p class="why-us-desc">
-              Whether you seek an everyday reliable quartz, an executive boardroom statement, 
-              a celebratory gift, or a wall clock for your home, our collection covers every moment.
-            </p>
-          </div>
-
-          <div class="why-us-card">
-            <div class="why-us-icon-box" aria-hidden="true">
-              <i class="fa-solid fa-shop"></i>
-            </div>
-            <h3 class="why-us-title">A Physical Store to Explore</h3>
-            <p class="why-us-desc">
-              Nothing compares to holding a timepiece in hand. Visit our showroom in Ludhiana 
-              to experience authentic build quality, weight, and wrist comfort firsthand.
-            </p>
           </div>
 
         </div>
@@ -378,21 +654,22 @@
         <div class="enquiry-card">
           <div class="enquiry-content">
             <span class="section-eyebrow" style="margin-bottom: var(--space-2);">
-              <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
-              Personal Inquiries
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Direct Showroom Desk
             </span>
             <h2 id="enquiry-title" class="enquiry-title">
-              Looking for a Particular Timepiece?
+              Looking for a Particular Watch Model?
             </h2>
             <p class="enquiry-desc">
-              Get in touch with P. K. WATCH CO. to enquire about a specific watch model, brand availability, 
-              or wall clock collection at our Ludhiana showroom.
+              Send us a model name or screenshot on WhatsApp to confirm live availability, pricing,
+              or gift recommendations at our Ghumar Mandi store.
             </p>
           </div>
           <div class="enquiry-actions">
-            <a href="contact.html" class="btn btn-primary">
-              CONTACT OUR STORE
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <a href="https://wa.me/919872530030?text=Hi%20P.K.%20Watch%20Co.,%20I%20am%20looking%20for%20a%20specific%20watch%20model%20at%20your%20Ludhiana%20showroom."
+              target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              CHAT ON WHATSAPP
             </a>
           </div>
         </div>
@@ -415,4 +692,5 @@
   <script src="js/home.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>

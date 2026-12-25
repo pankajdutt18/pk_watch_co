@@ -446,6 +446,8 @@
       const activeClass = isWishlisted ? 'active' : '';
       const heartIcon = isWishlisted ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
       const formattedPrice = window.PKProducts.formatINR(p.price);
+      const waMsg = encodeURIComponent(`Hi P.K. Watch Co., I saw the ${p.brand} ${p.name} on your website. Is it available at your Ghumar Mandi showroom?`);
+      const waUrl = `https://wa.me/919872530030?text=${waMsg}`;
 
       return `
         <article class="product-card" data-product-id="${p.id}">
@@ -480,9 +482,9 @@
               <span class="product-price">
                 ${formattedPrice}
               </span>
-              <a href="product.html?id=${encodeURIComponent(p.id)}" class="product-view-btn">
-                Details
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="product-view-btn" aria-label="Enquire about ${p.brand} ${p.name} on WhatsApp">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                Enquire
               </a>
             </div>
           </div>
